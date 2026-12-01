@@ -1,0 +1,96 @@
+/*
+ * Boundgate brand tokens
+ *
+ * Shared by the website (boundgate.org) and the documentation theme (docs.boundgate.org).
+ * Values come from the firewall's slate theme (boundgate/core, themes/slate: config/colors.scss and
+ * _slate.scss), so the web properties look like the same product family.
+ * Contrast ratios are WCAG 2.x, measured against the background named in the comment.
+ */
+
+:root {
+  /* ---- Navy (slate top bar and side menu) ---- */
+  --bg-navy-900: #151C22;      /* deepest: dark-mode page background, footer */
+  --bg-navy-800: #1F2A33;      /* $slate-header: top bar, hero, modal headers */
+  --bg-navy-700: #26323B;      /* $slate-side: side menu */
+  --bg-navy-600: #2F3D47;      /* $slate-side-hover */
+  --bg-navy-500: #34444F;      /* $slate-side-active, borders on navy */
+  --bg-navy-text: #C9D3D9;     /* $slate-side-text: body text on navy (9.6:1 on 800) */
+  --bg-navy-muted: #A3B1BA;    /* secondary text on navy (6.6:1 on 800) */
+
+  /* ---- Accent (orange) ---- */
+  --bg-accent: #C03E14;        /* $slate-accent: primary buttons, links on light (5.3:1 on #fff; white text on it 5.3:1) */
+  --bg-accent-hover: #A8380F;  /* darker accent for hover/active (white text 6.5:1) */
+  --bg-accent-light: #E0662F;  /* $slate-accent-light: decoration only, not for text */
+  --bg-accent-on-dark: #EE7A45;/* $slate-accent-on-dark: accent text on navy (5.2:1 on 800, 6.2:1 on 900) */
+  --bg-accent-mark: #D4501F;   /* the logo mark colour */
+  --bg-accent-soft: #FBEDE7;   /* chip / selection tint on light */
+  --bg-accent-soft-border: #F1C3AE;
+
+  /* ---- Neutrals (light content area) ---- */
+  --bg-text: #2B3339;          /* text-color (11.4:1 on content background) */
+  --bg-text-muted: #5B6770;    /* secondary text (5.8:1 on #fff, 5.2:1 on content bg) */
+  --bg-surface: #FFFFFF;       /* panels, cards */
+  --bg-content: #F0F2F4;       /* content-background: page behind panels */
+  --bg-band: #F7F8F9;          /* table-bg-accent: panel header band */
+  --bg-table-head: #EEF1F3;    /* $slate-table-head */
+  --bg-border: #DDE2E6;        /* $slate-border */
+  --bg-border-strong: #C8CFD4; /* form controls, default buttons */
+
+  /* ---- Status colours (chips) ---- */
+  --bg-ok: #1E7B45;            /* ACCEPT / Up (5.3:1 on #fff) */
+  --bg-ok-soft: #E6F4EC;
+  --bg-deny: #B42318;          /* DENY / Down (6.6:1 on #fff) */
+  --bg-deny-soft: #FDECEA;
+  --bg-warn: #8A5A00;
+  --bg-warn-soft: #FFF4D6;
+
+  /* ---- Typography (same stack as the firewall GUI; Source Sans Pro is the bundled fallback) ---- */
+  --bg-font: -apple-system, BlinkMacSystemFont, "Segoe UI", "Source Sans Pro", "Helvetica Neue", Arial, sans-serif;
+  --bg-font-mono: Menlo, Consolas, "DejaVu Sans Mono", monospace;
+  --bg-weight-regular: 400;
+  --bg-weight-semibold: 600;
+  --bg-weight-bold: 700;
+
+  /* ---- Shape ---- */
+  --bg-radius-control: 2px;    /* buttons, inputs (.btn) */
+  --bg-radius-panel: 3px;      /* panels, modals, cards */
+  --bg-radius-chip: 12px;      /* chips (.osp-chip) */
+  --bg-section-bar: 3px;       /* left accent border of section headers (.osp-section-title) */
+
+  /* ---- Spacing scale (px) ---- */
+  --bg-space-1: 4px;
+  --bg-space-2: 8px;
+  --bg-space-3: 12px;
+  --bg-space-4: 16px;
+  --bg-space-5: 24px;
+  --bg-space-6: 32px;
+  --bg-space-7: 48px;
+  --bg-space-8: 64px;
+  --bg-space-9: 96px;
+
+  --bg-shadow-panel: 0 1px 2px rgba(31, 42, 51, .06), 0 4px 16px rgba(31, 42, 51, .06);
+  --bg-shadow-raised: 0 8px 30px rgba(0, 0, 0, .25);
+}
+
+/* Dark scheme: navy surfaces, lighter accent for text */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg-text: #E6EBEE;          /* 14.3:1 on navy-900 */
+    --bg-text-muted: #A9B6BE;    /* 8.3:1 on navy-900 */
+    --bg-surface: #1C252D;
+    --bg-content: #151C22;
+    --bg-band: #212C35;
+    --bg-table-head: #26323B;
+    --bg-border: #2F3D47;
+    --bg-border-strong: #3E4F5B;
+    --bg-accent-soft: #3A2419;
+    --bg-accent-soft-border: #6B3218;
+    --bg-ok: #5FC48A;
+    --bg-ok-soft: #173326;
+    --bg-deny: #F28B82;
+    --bg-deny-soft: #3B1F1D;
+    --bg-warn: #E8B54A;
+    --bg-warn-soft: #3A2E12;
+    --bg-shadow-panel: 0 1px 2px rgba(0, 0, 0, .3), 0 4px 16px rgba(0, 0, 0, .25);
+  }
+}

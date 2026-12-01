@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<!-- Source of /og-image.png (1200x630). Render: tools/render_og.py -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../assets/brand-tokens.css">
+<style>
+  @font-face { font-family: "Source Sans Pro"; font-weight: 700; src: url("../assets/fonts/SourceSansPro-Bold.woff"); }
+  @font-face { font-family: "Source Sans Pro"; font-weight: 400; src: url("../assets/fonts/SourceSansPro-Regular.woff"); }
+  html, body { margin: 0; width: 1200px; height: 630px; overflow: hidden; }
+  body {
+    position: relative; font-family: "Source Sans Pro", sans-serif; color: var(--bg-navy-text);
+    background:
+      radial-gradient(700px 380px at 85% -10%, rgba(238, 122, 69, .20), transparent 70%),
+      radial-gradient(600px 400px at 0% 0%, rgba(78, 112, 138, .25), transparent 70%),
+      var(--bg-navy-800);
+  }
+  body::before {
+    content: ""; position: absolute; inset: 0;
+    background-image: linear-gradient(rgba(255,255,255,.04) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.04) 1px, transparent 1px);
+    background-size: 48px 48px;
+  }
+  .copy { position: absolute; left: 72px; top: 64px; width: 560px; }
+  .logo { height: 46px; }
+  h1 { margin: 44px 0 0; color: #fff; font-size: 64px; line-height: 1.04; font-weight: 700; letter-spacing: -0.02em; }
+  p { margin: 22px 0 0; font-size: 26px; line-height: 1.4; }
+  .bar { display: inline-block; margin-top: 30px; padding: 4px 14px 4px 12px; border-left: 3px solid var(--bg-accent-on-dark); background: rgba(255,255,255,.07); color: #fff; font-size: 20px; }
+  .shot {
+    position: absolute; left: 680px; top: 120px; width: 760px; border-radius: 8px; overflow: hidden;
+    border: 1px solid rgba(255,255,255,.14); box-shadow: 0 24px 64px rgba(0,0,0,.45);
+  }
+  .shot img { display: block; width: 100%; }
+</style>
+</head>
+<body>
+  <div class="copy">
+    <img class="logo" src="../assets/img/boundgate-wordmark-light.svg" alt="">
+    <h1>One policy for every traffic flow</h1>
+    <p>The open source policy-based firewall.</p>
+    <span class="bar">boundgate.org</span>
+  </div>
+  <div class="shot"><img src="../assets/img/shots/hero-1600.webp" alt=""></div>
+</body>
+</html>

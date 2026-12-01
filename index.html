@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Boundgate: the open source policy-based firewall</title>
-<meta name="description" content="Boundgate is an open source firewall built around ordered policies between interfaces, with security profiles, SD-WAN, VPN, user identity, a WiFi controller and session logs.">
+<title>Boundgate: free and open source next-generation firewall</title>
+<meta name="description" content="Boundgate is a free and open source next-generation firewall: ordered policies between interfaces with security profiles, SD-WAN, VPN, user identity, a WiFi controller and logs, without licences, subscriptions or feature tiers.">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#1F2A33">
 <link rel="canonical" href="https://boundgate.org/">
@@ -15,20 +15,20 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Boundgate">
 <meta property="og:url" content="https://boundgate.org/">
-<meta property="og:title" content="Boundgate: the open source policy-based firewall">
-<meta property="og:description" content="Ordered policies between interfaces, security profiles, SD-WAN, VPN, user identity and a WiFi controller. Open source under the BSD 2-Clause licence.">
+<meta property="og:title" content="Boundgate: free and open source next-generation firewall">
+<meta property="og:description" content="Next-generation firewall capabilities, free and open source: policies, security profiles, SD-WAN, VPN, user identity and a WiFi controller, without licences, subscriptions or feature tiers.">
 <meta property="og:image" content="https://boundgate.org/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Boundgate logo above the firewall policy list">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Boundgate: the open source policy-based firewall">
-<meta name="twitter:description" content="Ordered policies between interfaces, security profiles, SD-WAN, VPN, user identity and a WiFi controller. Open source under the BSD 2-Clause licence.">
+<meta name="twitter:title" content="Boundgate: free and open source next-generation firewall">
+<meta name="twitter:description" content="Next-generation firewall capabilities, free and open source: policies, security profiles, SD-WAN, VPN, user identity and a WiFi controller, without licences, subscriptions or feature tiers.">
 <meta name="twitter:image" content="https://boundgate.org/og-image.png">
 <meta name="twitter:image:alt" content="Boundgate logo above the firewall policy list">
-<link rel="stylesheet" href="/assets/brand-tokens.css?v=4d1ff4a44e">
-<link rel="stylesheet" href="/assets/css/site.css?v=4d1ff4a44e">
-<script src="/assets/js/site.js?v=4d1ff4a44e" defer></script>
+<link rel="stylesheet" href="/assets/brand-tokens.css?v=03c08d2952">
+<link rel="stylesheet" href="/assets/css/site.css?v=03c08d2952">
+<script src="/assets/js/site.js?v=03c08d2952" defer></script>
 </head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
@@ -61,6 +61,10 @@
 <symbol id="i-layers" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 12.5l9 5 9-5M3 17l9 5 9-5"/></g></symbol>
 <symbol id="i-key" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="15" r="4.5"/><path d="M11.2 11.8L20 3M16.5 6.5l2.5 2.5M14 9l2 2"/></g></symbol>
 <symbol id="i-external" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></g></symbol>
+<symbol id="i-radar" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><path d="M12 12l5.5-5.5"/></g></symbol>
+<symbol id="i-feed" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5a14 14 0 0 1 14 14M5 11a8 8 0 0 1 8 8"/><circle cx="6" cy="18" r="1.4" fill="currentColor"/></g></symbol>
+<symbol id="i-cloud" viewBox="0 0 24 24"><path d="M7 18.5h10a4 4 0 0 0 .6-7.95A5.5 5.5 0 0 0 7.1 9.1 4.7 4.7 0 0 0 7 18.5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+<symbol id="i-gift" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="9" width="16" height="11" rx="1.5"/><path d="M3 9h18M12 9v11M12 9c-2-4-6-4-6-1.5S10 9 12 9zm0 0c2-4 6-4 6-1.5S14 9 12 9z"/></g></symbol>
 </defs>
 </svg>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -76,6 +80,7 @@
     </button>
     <nav class="site-nav" id="site-nav" aria-label="Main">
       <ul>
+        <li><a href="/features/">Features</a></li>
         <li><a href="#policies">Policies</a></li>
         <li><a href="#security">Security</a></li>
         <li><a href="#networking">SD-WAN &amp; VPN</a></li>
@@ -98,16 +103,15 @@
 <!-- ================================================================ Hero -->
 <section class="hero" aria-labelledby="hero-title">
   <div class="wrap hero-copy">
-    <p class="eyebrow eyebrow-dark">Open source firewall</p>
+    <p class="eyebrow eyebrow-dark">Free and open source next-generation firewall</p>
     <h1 id="hero-title">One policy for every traffic&nbsp;flow</h1>
     <p class="lead">Boundgate is a firewall built around ordered policies between interfaces. Each policy states
-      where traffic arrives and leaves, what it may reach, how it is inspected and what is logged. Anything
-      no policy allows is denied.</p>
+      where traffic arrives and leaves, what it may reach, how it is inspected and what is logged, without
+      licences, subscriptions or feature tiers.</p>
     <div class="cta-row">
       <a class="btn btn-primary btn-lg" href="https://docs.boundgate.org/">Read the documentation
         <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-      <a class="btn btn-ghost-dark btn-lg" href="https://github.com/boundgate/core">
-        <svg class="icon" aria-hidden="true"><use href="#i-github"/></svg>View source on GitHub</a>
+      <a class="btn btn-ghost-dark btn-lg" href="/features/">See all features</a>
     </div>
     <ul class="hero-facts" aria-label="Key facts">
       <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>BSD 2-Clause licence</li>
@@ -117,6 +121,31 @@
   </div>
   <div class="wrap hero-shot">
     <figure class="frame frame-hero" style="max-width: 1600px"><div class="frame-bar" aria-hidden="true"><span class="frame-dots"><i></i><i></i><i></i></span><span class="frame-url"><svg class="icon"><use href="#i-lock"/></svg>boundgate.example.com/ui/policy/policy</span></div><picture><source type="image/avif" srcset="/assets/img/shots/hero-800.avif 800w, /assets/img/shots/hero-1600.avif 1600w, /assets/img/shots/hero-2400.avif 2400w" sizes="(min-width: 1240px) 1160px, 94vw"><source type="image/webp" srcset="/assets/img/shots/hero-800.webp 800w, /assets/img/shots/hero-1600.webp 1600w, /assets/img/shots/hero-2400.webp 2400w" sizes="(min-width: 1240px) 1160px, 94vw"><img src="/assets/img/shots/hero.png" width="1600" height="1000" alt="Boundgate web interface showing the Firewall Policy list grouped by interface pair, with policies from the Internal zone to the DMZ, from the SD-WAN zone to the DMZ, for guests and for the Branch-Office tunnel" decoding="async" fetchpriority="high"></picture></figure>
+  </div>
+</section>
+
+<!-- ================================================================ No licence keys -->
+<section class="section" id="included" aria-labelledby="included-title">
+  <div class="wrap nolicence">
+    <div>
+      <p class="section-bar">No licence keys</p>
+      <h2 id="included-title">Every feature included, at no cost</h2>
+      <p class="nolicence-lead">The capabilities of a commercial next-generation firewall, free and open source.</p>
+      <a class="text-link" href="/features/">All features
+        <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+    </div>
+    <ul class="nolicence-list">
+      <li><h3><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Nothing held back</h3>
+        <p>Policies, security profiles, SD-WAN, VPN, the WiFi controller and monitoring are part of every
+          installation.</p></li>
+      <li><h3><svg class="icon" aria-hidden="true"><use href="#i-users"/></svg>No per-user or per-device fees</h3>
+        <p>No limits on users, VPN clients, access points or sessions beyond what the hardware handles.</p></li>
+      <li><h3><svg class="icon" aria-hidden="true"><use href="#i-layers"/></svg>No feature tiers</h3>
+        <p>One edition, no activation and no subscription to keep features running.</p></li>
+      <li><h3><svg class="icon" aria-hidden="true"><use href="#i-key"/></svg>Signed updates</h3>
+        <p>Signed packages that follow the releases of the upstream platform. Security profiles use free
+          threat-intelligence feeds with their own terms.</p></li>
+    </ul>
   </div>
 </section>
 
@@ -335,40 +364,46 @@
   <div class="wrap">
     <header class="section-head">
       <p class="section-bar">Security profiles</p>
-      <h2 id="security-title">Inspection attached to the policy that allows the traffic</h2>
-      <p class="section-lead">Security profiles are switched on per ACCEPT policy. The policy's inspection mode decides
-        how: flow-based inspection in-line, or proxy-based inspection with block pages and TLS inspection.</p>
+      <h2 id="security-title">Next-generation inspection on every policy</h2>
+      <p class="section-lead">Web and DNS filtering, application control, intrusion prevention and antivirus are
+        switched on per ACCEPT policy. The policy's inspection mode decides how: flow-based in-line, or proxy-based
+        with block pages and TLS inspection.</p>
     </header>
 
-    <ul class="profile-grid">
-      <li class="profile"><svg class="icon" aria-hidden="true"><use href="#i-globe"/></svg><div><h3>Web Filter</h3><p>Allows or blocks web sites by category or URL.</p></div></li>
-      <li class="profile"><svg class="icon" aria-hidden="true"><use href="#i-dns"/></svg><div><h3>DNS Filter</h3><p>Filters DNS queries by category or domain.</p></div></li>
-      <li class="profile"><svg class="icon" aria-hidden="true"><use href="#i-apps"/></svg><div><h3>Application Control</h3><p>Identifies applications and allows or blocks them.</p></div></li>
-      <li class="profile"><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg><div><h3>Intrusion Prevention</h3><p>Detects and blocks attacks using signatures.</p></div></li>
-      <li class="profile"><svg class="icon" aria-hidden="true"><use href="#i-bug"/></svg><div><h3>AntiVirus</h3><p>Scans transferred files for malware.</p></div></li>
-      <li class="profile"><svg class="icon" aria-hidden="true"><use href="#i-file"/></svg><div><h3>File Filter</h3><p>Allows or blocks file types.</p></div></li>
-      <li class="profile"><svg class="icon" aria-hidden="true"><use href="#i-lock"/></svg><div><h3>SSL/SSH Inspection</h3><p>Decrypts TLS for inspection in proxy-based mode.</p></div></li>
-      <li class="profile"><svg class="icon" aria-hidden="true"><use href="#i-geo"/></svg><div><h3>Geo Blocking</h3><p>Allows or blocks traffic by country, for traffic through and to the firewall.</p></div></li>
+    <div class="shot-wide shot-feature">
+      <figure class="frame" style="max-width: 1530px"><div class="frame-bar" aria-hidden="true"><span class="frame-dots"><i></i><i></i><i></i></span><span class="frame-url"><svg class="icon"><use href="#i-lock"/></svg>boundgate.example.com/ui/policy_report/dashboard</span></div><picture><source type="image/avif" srcset="/assets/img/shots/secdash-800.avif 800w, /assets/img/shots/secdash-1600.avif 1600w, /assets/img/shots/secdash-2400.avif 2400w" sizes="(min-width: 1240px) 760px, (min-width: 900px) 62vw, 94vw"><source type="image/webp" srcset="/assets/img/shots/secdash-800.webp 800w, /assets/img/shots/secdash-1600.webp 1600w, /assets/img/shots/secdash-2400.webp 2400w" sizes="(min-width: 1240px) 760px, (min-width: 900px) 62vw, 94vw"><img src="/assets/img/shots/secdash.png" width="1600" height="1004" alt="Security dashboard over the last hour: blocked and monitored events per engine, a timeline of security events, events by engine and action, top events, the most active sources, and panels for intrusion prevention, web filter, DNS filter and application control" decoding="async" loading="lazy"></picture></figure>
+    </div>
+
+    <ul class="profile-grid profile-grid-home">
+      <li class="profile"><svg class="icon" aria-hidden="true"><use href="#i-globe"/></svg><div><h3>Web Filter</h3><p>Categories and URL rules with allow, monitor, warn or block, local ratings, SafeSearch and quotas.</p></div></li>
+      <li class="profile"><svg class="icon" aria-hidden="true"><use href="#i-dns"/></svg><div><h3>DNS Filter</h3><p>Free block lists by category, own domain lists and safe search, per policy or interface.</p></div></li>
+      <li class="profile"><svg class="icon" aria-hidden="true"><use href="#i-apps"/></svg><div><h3>Application Control</h3><p>Applications identified by signature, with an action per category or application.</p></div></li>
+      <li class="profile"><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg><div><h3>Intrusion Prevention</h3><p>Suricata with free rule sets, filters by category and severity, signature overrides.</p></div></li>
+      <li class="profile"><svg class="icon" aria-hidden="true"><use href="#i-bug"/></svg><div><h3>AntiVirus</h3><p>ClamAV scanning in the proxy, known malware blocked by hash in flow mode.</p></div></li>
+      <li class="profile"><svg class="icon" aria-hidden="true"><use href="#i-file"/></svg><div><h3>File Filter</h3><p>File types recognised by content, for web, FTP, mail and SMB transfers.</p></div></li>
+      <li class="profile"><svg class="icon" aria-hidden="true"><use href="#i-lock"/></svg><div><h3>SSL/TLS Inspection</h3><p>Certificate inspection by server name, or full inspection with exemptions.</p></div></li>
+      <li class="profile"><svg class="icon" aria-hidden="true"><use href="#i-geo"/></svg><div><h3>Geo Blocking</h3><p>Countries allowed or blocked, for traffic through the firewall and to its services.</p></div></li>
     </ul>
 
     <div class="split">
       <div class="split-copy">
-        <h3>See what the profiles do</h3>
-        <p>Security events appear in <strong>Log &amp; Report &gt; Security</strong> and as charts on the security
-          dashboard, with report export.</p>
+        <h3>Every verdict in the log</h3>
+        <p><strong>Log &amp; Report &gt; Security</strong> lists each event with its engine, action, policy, client and
+          what matched. The security dashboard counts events per engine and action, with CSV and PDF export.</p>
         <h3 id="threats">Protect the firewall itself</h3>
         <ul class="ticks">
           <li>Threat feeds of known attackers, used as addresses in Local-In and firewall policies</li>
           <li>Geo Blocking for VPN, web interface and SSH on selected interfaces</li>
-          <li>Port-scan blocking: sources that probe too many closed ports are blocked for a while</li>
+          <li>Scan protection: sources that probe many closed ports are blocked for a while</li>
           <li>A change that would block the administrator's own address is refused</li>
         </ul>
-        <p class="note">Built on established open source engines: Suricata, Squid, ClamAV and Unbound.</p>
+        <p class="note">Built on established open source engines: Suricata, Squid, ClamAV and Unbound, with free
+          threat-intelligence feeds and open rule sets.</p>
         <a class="text-link" href="https://docs.boundgate.org/latest/guides/security-profiles/">Security Profiles guide
           <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
       </div>
       <div class="split-media">
-        <figure class="frame" style="max-width: 1046px"><div class="frame-bar" aria-hidden="true"><span class="frame-dots"><i></i><i></i><i></i></span><span class="frame-url"><svg class="icon"><use href="#i-lock"/></svg>boundgate.example.com/ui/policy_dns/profile</span></div><picture><source type="image/avif" srcset="/assets/img/shots/security-800.avif 800w, /assets/img/shots/security-1600.avif 1600w, /assets/img/shots/security-2092.avif 2092w" sizes="(min-width: 1240px) 760px, (min-width: 900px) 62vw, 94vw"><source type="image/webp" srcset="/assets/img/shots/security-800.webp 800w, /assets/img/shots/security-1600.webp 1600w, /assets/img/shots/security-2092.webp 2092w" sizes="(min-width: 1240px) 760px, (min-width: 900px) 62vw, 94vw"><img src="/assets/img/shots/security.png" width="1600" height="1224" alt="DNS Filter profile editor with security risk categories from public blocklists, their licences, domain counts and the action per category" decoding="async" loading="lazy"></picture></figure>
+        <figure class="frame" style="max-width: 1530px"><div class="frame-bar" aria-hidden="true"><span class="frame-dots"><i></i><i></i><i></i></span><span class="frame-url"><svg class="icon"><use href="#i-lock"/></svg>boundgate.example.com/ui/policy_report/security</span></div><picture><source type="image/avif" srcset="/assets/img/shots/seclog-800.avif 800w, /assets/img/shots/seclog-1600.avif 1600w, /assets/img/shots/seclog-2400.avif 2400w" sizes="(min-width: 1240px) 760px, (min-width: 900px) 62vw, 94vw"><source type="image/webp" srcset="/assets/img/shots/seclog-800.webp 800w, /assets/img/shots/seclog-1600.webp 1600w, /assets/img/shots/seclog-2400.webp 2400w" sizes="(min-width: 1240px) 760px, (min-width: 900px) 62vw, 94vw"><img src="/assets/img/shots/seclog.png" width="1600" height="1004" alt="Log and Report Security log with web filter, DNS filter, application control, intrusion prevention and antivirus events, each with action, source, destination and policy" decoding="async" loading="lazy"></picture></figure>
       </div>
     </div>
   </div>
@@ -400,7 +435,7 @@
           <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
       </div>
       <div class="split-media">
-        <figure class="frame" style="max-width: 1046px"><div class="frame-bar" aria-hidden="true"><span class="frame-dots"><i></i><i></i><i></i></span><span class="frame-url"><svg class="icon"><use href="#i-lock"/></svg>boundgate.example.com/ui/policy_sdwan#slas</span></div><picture><source type="image/avif" srcset="/assets/img/shots/sdwan-800.avif 800w, /assets/img/shots/sdwan-1600.avif 1600w, /assets/img/shots/sdwan-2092.avif 2092w" sizes="(min-width: 1240px) 760px, (min-width: 900px) 62vw, 94vw"><source type="image/webp" srcset="/assets/img/shots/sdwan-800.webp 800w, /assets/img/shots/sdwan-1600.webp 1600w, /assets/img/shots/sdwan-2092.webp 2092w" sizes="(min-width: 1240px) 760px, (min-width: 900px) 62vw, 94vw"><img src="/assets/img/shots/sdwan.png" width="1600" height="1224" alt="New Performance SLA editor with the health check protocols Ping, HTTP, HTTPS, DNS and TCP connect, SLA targets and link status settings" decoding="async" loading="lazy"></picture></figure>
+        <figure class="frame" style="max-width: 1530px"><div class="frame-bar" aria-hidden="true"><span class="frame-dots"><i></i><i></i><i></i></span><span class="frame-url"><svg class="icon"><use href="#i-lock"/></svg>boundgate.example.com/ui/policy_sdwan</span></div><picture><source type="image/avif" srcset="/assets/img/shots/sdwan-800.avif 800w, /assets/img/shots/sdwan-1600.avif 1600w, /assets/img/shots/sdwan-2400.avif 2400w" sizes="(min-width: 1240px) 760px, (min-width: 900px) 62vw, 94vw"><source type="image/webp" srcset="/assets/img/shots/sdwan-800.webp 800w, /assets/img/shots/sdwan-1600.webp 1600w, /assets/img/shots/sdwan-2400.webp 2400w" sizes="(min-width: 1240px) 760px, (min-width: 900px) 62vw, 94vw"><img src="/assets/img/shots/sdwan.png" width="1600" height="659" alt="SD-WAN Performance SLAs with live latency, jitter and packet loss of the members ISP-A and ISP-B against their SLA targets" decoding="async" loading="lazy"></picture></figure>
       </div>
     </div>
 
@@ -438,7 +473,7 @@
           and its peers on a world map.</p>
       </div>
       <div class="split-media">
-        <figure class="frame" style="max-width: 1046px"><div class="frame-bar" aria-hidden="true"><span class="frame-dots"><i></i><i></i><i></i></span><span class="frame-url"><svg class="icon"><use href="#i-lock"/></svg>boundgate.example.com/ui/policy_vpn/monitor</span></div><picture><source type="image/avif" srcset="/assets/img/shots/ipsec-monitor-800.avif 800w, /assets/img/shots/ipsec-monitor-1600.avif 1600w, /assets/img/shots/ipsec-monitor-2092.avif 2092w" sizes="(min-width: 1240px) 760px, (min-width: 900px) 62vw, 94vw"><source type="image/webp" srcset="/assets/img/shots/ipsec-monitor-800.webp 800w, /assets/img/shots/ipsec-monitor-1600.webp 1600w, /assets/img/shots/ipsec-monitor-2092.webp 2092w" sizes="(min-width: 1240px) 760px, (min-width: 900px) 62vw, 94vw"><img src="/assets/img/shots/ipsec-monitor.png" width="1600" height="918" alt="IPsec Monitor with the site-to-site tunnel Branch-Office up and a connected dial-up user on Remote-Access" decoding="async" loading="lazy"></picture></figure>
+        <figure class="frame" style="max-width: 1530px"><div class="frame-bar" aria-hidden="true"><span class="frame-dots"><i></i><i></i><i></i></span><span class="frame-url"><svg class="icon"><use href="#i-lock"/></svg>boundgate.example.com/ui/policy_vpn/map</span></div><picture><source type="image/avif" srcset="/assets/img/shots/vpn-map-800.avif 800w, /assets/img/shots/vpn-map-1600.avif 1600w, /assets/img/shots/vpn-map-2400.avif 2400w" sizes="(min-width: 1240px) 760px, (min-width: 900px) 62vw, 94vw"><source type="image/webp" srcset="/assets/img/shots/vpn-map-800.webp 800w, /assets/img/shots/vpn-map-1600.webp 1600w, /assets/img/shots/vpn-map-2400.webp 2400w" sizes="(min-width: 1240px) 760px, (min-width: 900px) 62vw, 94vw"><img src="/assets/img/shots/vpn-map.png" width="1600" height="899" alt="VPN Map with this firewall in Manchester and the list of tunnels with their state, peers and traffic" decoding="async" loading="lazy"></picture></figure>
       </div>
     </div>
   </div>
@@ -501,9 +536,11 @@
           <div><dt>WiFi clients</dt>
             <dd>Signal, band, standard, user and traffic per client, with disconnect and temporary block.</dd></div>
         </dl>
+        <a class="text-link" href="https://docs.boundgate.org/latest/guides/wifi-controller/">WiFi Controller guide
+          <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
       </div>
       <div class="split-media">
-        <figure class="frame" style="max-width: 1046px"><div class="frame-bar" aria-hidden="true"><span class="frame-dots"><i></i><i></i><i></i></span><span class="frame-url"><svg class="icon"><use href="#i-lock"/></svg>boundgate.example.com/ui/policy_wifi/profiles</span></div><picture><source type="image/avif" srcset="/assets/img/shots/wifi-800.avif 800w, /assets/img/shots/wifi-1600.avif 1600w, /assets/img/shots/wifi-2092.avif 2092w" sizes="(min-width: 1240px) 760px, (min-width: 900px) 62vw, 94vw"><source type="image/webp" srcset="/assets/img/shots/wifi-800.webp 800w, /assets/img/shots/wifi-1600.webp 1600w, /assets/img/shots/wifi-2092.webp 2092w" sizes="(min-width: 1240px) 760px, (min-width: 900px) 62vw, 94vw"><img src="/assets/img/shots/wifi.png" width="1600" height="1224" alt="New AP Profile editor with country selection, the 2.4 GHz channels 1, 6 and 11 selected for channel planning, channel width and transmit power" decoding="async" loading="lazy"></picture></figure>
+        <figure class="frame" style="max-width: 1530px"><div class="frame-bar" aria-hidden="true"><span class="frame-dots"><i></i><i></i><i></i></span><span class="frame-url"><svg class="icon"><use href="#i-lock"/></svg>boundgate.example.com/ui/policy_wifi/clients</span></div><picture><source type="image/avif" srcset="/assets/img/shots/wifi-800.avif 800w, /assets/img/shots/wifi-1600.avif 1600w, /assets/img/shots/wifi-2400.avif 2400w" sizes="(min-width: 1240px) 760px, (min-width: 900px) 62vw, 94vw"><source type="image/webp" srcset="/assets/img/shots/wifi-800.webp 800w, /assets/img/shots/wifi-1600.webp 1600w, /assets/img/shots/wifi-2400.webp 2400w" sizes="(min-width: 1240px) 760px, (min-width: 900px) 62vw, 94vw"><img src="/assets/img/shots/wifi.png" width="1600" height="439" alt="WiFi Clients monitor with clients on the SSIDs Office and Guest, their access point, band, channel, bandwidth and signal" decoding="async" loading="lazy"></picture></figure>
       </div>
     </div>
   </div>
@@ -519,7 +556,7 @@
         explains which policy matched, or why the traffic was denied.</p>
     </header>
     <div class="shot-wide">
-      <figure class="frame" style="max-width: 1326px"><div class="frame-bar" aria-hidden="true"><span class="frame-dots"><i></i><i></i><i></i></span><span class="frame-url"><svg class="icon"><use href="#i-lock"/></svg>boundgate.example.com/</span></div><picture><source type="image/avif" srcset="/assets/img/shots/dashboard-800.avif 800w, /assets/img/shots/dashboard-1600.avif 1600w, /assets/img/shots/dashboard-2400.avif 2400w" sizes="(min-width: 1240px) 760px, (min-width: 900px) 62vw, 94vw"><source type="image/webp" srcset="/assets/img/shots/dashboard-800.webp 800w, /assets/img/shots/dashboard-1600.webp 1600w, /assets/img/shots/dashboard-2400.webp 2400w" sizes="(min-width: 1240px) 760px, (min-width: 900px) 62vw, 94vw"><img src="/assets/img/shots/dashboard.png" width="1600" height="683" alt="Status dashboard with the interface widget for ports port1 to port4 and charts of CPU, memory and sessions over the last hour" decoding="async" loading="lazy"></picture></figure>
+      <figure class="frame" style="max-width: 1530px"><div class="frame-bar" aria-hidden="true"><span class="frame-dots"><i></i><i></i><i></i></span><span class="frame-url"><svg class="icon"><use href="#i-lock"/></svg>boundgate.example.com/ui/policy_report/forward</span></div><picture><source type="image/avif" srcset="/assets/img/shots/traffic-log-800.avif 800w, /assets/img/shots/traffic-log-1600.avif 1600w, /assets/img/shots/traffic-log-2400.avif 2400w" sizes="(min-width: 1240px) 760px, (min-width: 900px) 62vw, 94vw"><source type="image/webp" srcset="/assets/img/shots/traffic-log-800.webp 800w, /assets/img/shots/traffic-log-1600.webp 1600w, /assets/img/shots/traffic-log-2400.webp 2400w" sizes="(min-width: 1240px) 760px, (min-width: 900px) 62vw, 94vw"><img src="/assets/img/shots/traffic-log.png" width="1600" height="941" alt="Forward Traffic log with sessions from the office LAN, guests and the internet, each with source, destination, service, policy, action and bytes" decoding="async" loading="lazy"></picture></figure>
     </div>
     <ul class="mon-grid">
       <li><h3>Traffic logs</h3><p>Filters with exclusions, saved filters, time ranges up to 30 days, live refresh and
@@ -530,6 +567,9 @@
         and updates.</p></li>
       <li><h3>Monitors</h3><p>DHCP, routing, VPN, firewall users and WiFi clients, each with its own page.</p></li>
     </ul>
+    <div class="shot-wide shot-after">
+      <figure class="frame" style="max-width: 1326px"><div class="frame-bar" aria-hidden="true"><span class="frame-dots"><i></i><i></i><i></i></span><span class="frame-url"><svg class="icon"><use href="#i-lock"/></svg>boundgate.example.com/</span></div><picture><source type="image/avif" srcset="/assets/img/shots/dashboard-800.avif 800w, /assets/img/shots/dashboard-1600.avif 1600w, /assets/img/shots/dashboard-2400.avif 2400w" sizes="(min-width: 1240px) 760px, (min-width: 900px) 62vw, 94vw"><source type="image/webp" srcset="/assets/img/shots/dashboard-800.webp 800w, /assets/img/shots/dashboard-1600.webp 1600w, /assets/img/shots/dashboard-2400.webp 2400w" sizes="(min-width: 1240px) 760px, (min-width: 900px) 62vw, 94vw"><img src="/assets/img/shots/dashboard.png" width="1600" height="683" alt="Status dashboard with the interface widget for ports port1 to port4 and charts of CPU, memory and sessions over the last hour" decoding="async" loading="lazy"></picture></figure>
+    </div>
   </div>
 </section>
 
@@ -596,11 +636,12 @@
   <div class="wrap footer-grid">
     <div class="footer-brand">
       <a href="/" aria-label="Boundgate home"><img src="/assets/img/boundgate-wordmark-light.svg" alt="Boundgate" width="162" height="28"></a>
-      <p>The open source policy-based firewall.</p>
+      <p>The free and open source next-generation firewall.</p>
     </div>
     <nav class="footer-col" aria-label="Product">
       <h2>Product</h2>
       <ul>
+        <li><a href="/features/">Features</a></li>
         <li><a href="/#policies">Firewall policies</a></li>
         <li><a href="/#security">Security profiles</a></li>
         <li><a href="/#networking">SD-WAN &amp; VPN</a></li>

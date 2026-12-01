@@ -16,7 +16,7 @@
     document.addEventListener('keydown', function (e) {
       if (e.key === 'Escape' && nav.classList.contains('is-open')) { set(false); toggle.focus(); }
     });
-    window.matchMedia('(min-width: 981px)').addEventListener('change', function (m) { if (m.matches) set(false); });
+    window.matchMedia('(min-width: 1101px)').addEventListener('change', function (m) { if (m.matches) set(false); });
   }
 
   var links = document.querySelectorAll('.site-nav ul a[href^="#"]');

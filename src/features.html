@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Features: Boundgate, the free and open source next-generation firewall</title>
+<meta name="description" content="Everything Boundgate includes: firewall policies, security profiles from web and DNS filtering to intrusion prevention, SD-WAN, VPN, user identity, a WiFi controller and logs. Free and open source, without licences, subscriptions or feature tiers.">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#1F2A33">
+<link rel="canonical" href="https://boundgate.org/features/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.png" type="image/png" sizes="64x64">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="alternate" type="application/rss+xml" title="Boundgate announcements" href="/announcements.xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Boundgate">
+<meta property="og:url" content="https://boundgate.org/features/">
+<meta property="og:title" content="Boundgate features">
+<meta property="og:description" content="A free and open source next-generation firewall: security profiles, SD-WAN, VPN, user identity, a WiFi controller and logs, without licences, subscriptions or feature tiers.">
+<meta property="og:image" content="https://boundgate.org/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Boundgate logo above the firewall policy list">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Boundgate features">
+<meta name="twitter:description" content="A free and open source next-generation firewall: security profiles, SD-WAN, VPN, user identity, a WiFi controller and logs, without licences, subscriptions or feature tiers.">
+<meta name="twitter:image" content="https://boundgate.org/og-image.png">
+<meta name="twitter:image:alt" content="Boundgate logo above the firewall policy list">
+<link rel="stylesheet" href="/assets/brand-tokens.css?v={{v}}">
+<link rel="stylesheet" href="/assets/css/site.css?v={{v}}">
+<script src="/assets/js/site.js?v={{v}}" defer></script>
+</head>
+<body>
+{{icons}}
+<a class="skip-link" href="#main">Skip to content</a>
+
+{{header:features}}
+
+<main id="main">
+
+<!-- ================================================================ Intro -->
+<section class="page-hero" aria-labelledby="page-title">
+  <div class="wrap page-hero-copy">
+    <p class="eyebrow eyebrow-dark">Features</p>
+    <h1 id="page-title">Everything included</h1>
+    <p class="lead">Boundgate is a free and open source next-generation firewall. Every installation includes every
+      feature on this page, without licences, subscriptions or feature tiers.</p>
+  </div>
+</section>
+
+<!-- ================================================================ Security profiles -->
+<section class="section section-content" id="security-profiles" aria-labelledby="sp-title">
+  <div class="wrap">
+    <header class="section-head">
+      <p class="section-bar">Security profiles</p>
+      <h2 id="sp-title">Inspection for the traffic each policy allows</h2>
+      <p class="section-lead">Profiles are attached per firewall policy, inspected flow-based in-line or proxy-based
+        with block pages. Their events appear on the security dashboard and in the security log.</p>
+    </header>
+    <ul class="profile-grid profile-grid-lg">
+      <li class="profile"><svg class="icon" aria-hidden="true"><use href="#i-globe"/></svg><div><h3>Web Filter</h3><p>Web sites by category or URL: allow, monitor, warn or block.</p></div></li>
+      <li class="profile"><svg class="icon" aria-hidden="true"><use href="#i-dns"/></svg><div><h3>DNS Filter</h3><p>DNS queries filtered by category, block lists and own domain lists.</p></div></li>
+      <li class="profile"><svg class="icon" aria-hidden="true"><use href="#i-apps"/></svg><div><h3>Application Control</h3><p>Applications recognised in traffic and allowed, monitored or blocked.</p></div></li>
+      <li class="profile"><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg><div><h3>Intrusion Prevention</h3><p>Signature-based detection and blocking of attacks with Suricata.</p></div></li>
+      <li class="profile"><svg class="icon" aria-hidden="true"><use href="#i-bug"/></svg><div><h3>AntiVirus</h3><p>Downloads scanned with ClamAV, known malware blocked by hash.</p></div></li>
+      <li class="profile"><svg class="icon" aria-hidden="true"><use href="#i-file"/></svg><div><h3>File Filter</h3><p>File transfers allowed or blocked by their real file type.</p></div></li>
+      <li class="profile"><svg class="icon" aria-hidden="true"><use href="#i-lock"/></svg><div><h3>SSL/TLS Inspection</h3><p>Certificate inspection by server name, or full TLS inspection with exemptions.</p></div></li>
+      <li class="profile"><svg class="icon" aria-hidden="true"><use href="#i-geo"/></svg><div><h3>Geo Blocking</h3><p>Countries allowed or blocked, also for the firewall's own services and VPN.</p></div></li>
+      <li class="profile"><svg class="icon" aria-hidden="true"><use href="#i-radar"/></svg><div><h3>Scan Protection</h3><p>Sources that probe many closed ports are blocked for a set time.</p></div></li>
+      <li class="profile"><svg class="icon" aria-hidden="true"><use href="#i-feed"/></svg><div><h3>Threat Feeds</h3><p>Free reputation lists of known attackers, used as addresses in policies.</p></div></li>
+      <li class="profile"><svg class="icon" aria-hidden="true"><use href="#i-cloud"/></svg><div><h3>Internet Service Database</h3><p>Address lists of online services as policy sources and destinations.</p></div></li>
+      <li class="profile"><svg class="icon" aria-hidden="true"><use href="#i-chart"/></svg><div><h3>Security Dashboard</h3><p>Events per engine and action, top items, sources and a timeline.</p></div></li>
+    </ul>
+    <p class="note">Signatures, categories and block lists come from free threat-intelligence feeds and open rule
+      sets; each feed keeps its own terms of use.</p>
+  </div>
+</section>
+
+<!-- ================================================================ Everything else -->
+<section class="section" id="all-features" aria-labelledby="all-title">
+  <div class="wrap">
+    <header class="section-head">
+      <p class="section-bar">Platform</p>
+      <h2 id="all-title">The rest of the firewall</h2>
+    </header>
+    <div class="fgroups">
+      <div class="fgroup fgroup-wide">
+        <h3><svg class="icon" aria-hidden="true"><use href="#i-layers"/></svg>IPv4 and IPv6 throughout</h3>
+        <p>Dual-stack policies and objects, DHCPv6 and SLAAC, IPv6 in IPsec, WireGuard and OpenVPN tunnels,
+          NAT64, NAT46 and NPTv6.</p>
+      </div>
+      <div class="fgroup">
+        <h3><svg class="icon" aria-hidden="true"><use href="#i-policy"/></svg>Firewall</h3>
+        <ul>
+          <li>Ordered policies between interfaces and zones</li>
+          <li>Users, groups and schedules in policies</li>
+          <li>Per-policy NAT or Central NAT</li>
+          <li>Local-In policies with rollback</li>
+          <li>Policy Test and per-policy counters</li>
+          <li>Traffic shaping and server load balancing</li>
+        </ul>
+      </div>
+      <div class="fgroup">
+        <h3><svg class="icon" aria-hidden="true"><use href="#i-sdwan"/></svg>SD-WAN and routing</h3>
+        <ul>
+          <li>SD-WAN zones and members</li>
+          <li>Performance SLAs with latency, jitter and loss targets</li>
+          <li>SD-WAN rules and load balancing methods</li>
+          <li>Static routes and policy routes</li>
+        </ul>
+      </div>
+      <div class="fgroup">
+        <h3><svg class="icon" aria-hidden="true"><use href="#i-tunnel"/></svg>VPN</h3>
+        <ul>
+          <li>IPsec site-to-site and dial-up, IKEv1 and IKEv2</li>
+          <li>WireGuard devices linked to users, with QR codes</li>
+          <li>OpenVPN with single sign-on</li>
+          <li>VPN monitors and VPN map</li>
+        </ul>
+      </div>
+      <div class="fgroup">
+        <h3><svg class="icon" aria-hidden="true"><use href="#i-users"/></svg>Users and authentication</h3>
+        <ul>
+          <li>Local users with two-factor codes</li>
+          <li>LDAP, Active Directory and RADIUS</li>
+          <li>Sign-in detection for user-based policies</li>
+          <li>Captive portal and guest accounts</li>
+        </ul>
+      </div>
+      <div class="fgroup">
+        <h3><svg class="icon" aria-hidden="true"><use href="#i-wifi"/></svg>WiFi controller</h3>
+        <ul>
+          <li>Adoption of OpenWrt access points</li>
+          <li>SSIDs with WPA2 and WPA3, bridged to VLANs</li>
+          <li>AP profiles with country rules</li>
+          <li>Channel planning and WiFi client monitor</li>
+        </ul>
+      </div>
+      <div class="fgroup">
+        <h3><svg class="icon" aria-hidden="true"><use href="#i-zone"/></svg>Interfaces and networking</h3>
+        <ul>
+          <li>VLANs, link aggregation and bridges</li>
+          <li>DHCP and DHCPv6 server, DNS service</li>
+          <li>LLDP and device detection</li>
+          <li>Packet capture and diagnostics</li>
+        </ul>
+      </div>
+      <div class="fgroup">
+        <h3><svg class="icon" aria-hidden="true"><use href="#i-chart"/></svg>Monitoring and logs</h3>
+        <ul>
+          <li>Status and security dashboards</li>
+          <li>Forward, local and security logs with CSV export</li>
+          <li>Events, top views and monitors</li>
+        </ul>
+      </div>
+      <div class="fgroup">
+        <h3><svg class="icon" aria-hidden="true"><use href="#i-server"/></svg>System and administration</h3>
+        <ul>
+          <li>Administrator profiles and two-factor login</li>
+          <li>REST API with keys</li>
+          <li>Configuration history and backups</li>
+          <li>High availability, SNMP, certificates and ACME</li>
+        </ul>
+      </div>
+    </div>
+    <p class="included"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span><strong>Included at no
+      cost:</strong> every feature on this page, on every installation. No licence keys, no per-user or per-device
+      fees, no feature tiers.</span></p>
+  </div>
+</section>
+
+<!-- ================================================================ CTA -->
+<section class="section cta-band" aria-labelledby="cta-title">
+  <div class="wrap cta-inner">
+    <div>
+      <h2 id="cta-title">Start with the documentation</h2>
+      <p>Guides for policies, NAT, security profiles, SD-WAN, VPN, users and the WiFi controller.</p>
+    </div>
+    <div class="cta-row">
+      <a class="btn btn-primary btn-lg" href="https://docs.boundgate.org/">Read the documentation
+        <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      <a class="btn btn-default btn-lg" href="https://github.com/boundgate/core">
+        <svg class="icon" aria-hidden="true"><use href="#i-github"/></svg>View source on GitHub</a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+{{footer}}
+</body>
+</html>

@@ -5,8 +5,8 @@ The committed files are served as they are; there is no build step on GitHub.
 
 | Path | Content |
 |---|---|
-| `index.html`, `404.html` | Generated pages (do not edit; edit `src/` and rebuild) |
-| `src/` | Page sources and partials (icon sprite, footer) |
+| `index.html`, `404.html`, `features/index.html` | Generated pages (do not edit; edit `src/` and rebuild) |
+| `src/` | Page sources and partials (header, icon sprite, footer) |
 | `assets/brand-tokens.css` | Shared brand tokens (see below) |
 | `assets/css/site.css`, `assets/js/site.js` | Site styles and the small navigation script |
 | `assets/img/shots/` | Product screenshots as AVIF, WebP and PNG |
@@ -18,7 +18,7 @@ The committed files are served as they are; there is no build step on GitHub.
 
 ```sh
 python3 tools/build.py images DIR   # DIR/<name>.png screenshots (2x) -> assets/img/shots (Pillow, avifenc, cwebp)
-python3 tools/build.py html         # src/*.html -> index.html, 404.html
+python3 tools/build.py html         # src/*.html -> index.html, 404.html, features/index.html
 python3 tools/render_og.py          # tools/og.html -> og-image.png (Playwright, Chromium)
 ```
 

@@ -85,7 +85,7 @@
     </ul>
   </div>
   <div class="wrap hero-shot">
-    {{frame:hero|Boundgate web interface showing the Firewall Policy list in Interface Pair View, with policies from the Internal zone to the DMZ, from the SD-WAN zone to the DMZ, for guests and for the Branch-Office tunnel|eager|/ui/policy/policy}}
+    {{frame:hero|Boundgate web interface showing the Firewall Policy list grouped by interface pair, with policies from the Internal zone to the DMZ, from the SD-WAN zone to the DMZ, for guests and for the Branch-Office tunnel|eager|/ui/policy/policy}}
   </div>
 </section>
 
@@ -241,11 +241,11 @@
     <div class="split">
       <div class="split-copy">
         <h3>Find the policy a connection matches</h3>
-        <p>The policy match tool takes an incoming interface, protocol, source, destination and ports, looks up the
+        <p>The Policy Test takes an incoming interface, protocol, source, destination and ports, looks up the
           outgoing interface in the routing table and names the policy that would decide. Every policy above it is
           listed with the reason it did not match.</p>
         <ul class="ticks">
-          <li>Interface Pair View or a single list by sequence</li>
+          <li>Grouped by interface pair, or one list in sequence order</li>
           <li>Counters per policy: hits, bytes, active sessions</li>
           <li><em>Show matching logs</em> opens the sessions a policy handled</li>
           <li>Create a policy directly from a logged session</li>
@@ -254,7 +254,7 @@
           <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
       </div>
       <div class="split-media">
-        {{frame:policy-match|Policy match tool opened over the policy list: a TCP connection from the DMZ web server 192.0.2.130 to 203.0.113.80 port 443 is matched only by the Implicit Deny|lazy|/ui/policy/policy}}
+        {{frame:policy-match|Policy Test opened over the policy list: a TCP connection from the DMZ web server 192.0.2.130 to 203.0.113.80 port 443 is matched only by the Implicit Deny|lazy|/ui/policy/policy}}
       </div>
     </div>
 
@@ -403,7 +403,7 @@
       <div class="split-copy">
         <h3>Monitors for every tunnel type</h3>
         <p>The IPsec, WireGuard and OpenVPN monitors show tunnel and phase state, connected users, traffic and uptime.
-          Tunnels can be brought up or down and sessions ended from there. The VPN location map places the firewall
+          Tunnels can be brought up or down and sessions ended from there. The VPN map places the firewall
           and its peers on a world map.</p>
       </div>
       <div class="split-media">

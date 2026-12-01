@@ -116,7 +116,7 @@
     </ul>
   </div>
   <div class="wrap hero-shot">
-    <figure class="frame frame-hero" style="max-width: 1600px"><div class="frame-bar" aria-hidden="true"><span class="frame-dots"><i></i><i></i><i></i></span><span class="frame-url"><svg class="icon"><use href="#i-lock"/></svg>boundgate.example.com/ui/policy/policy</span></div><picture><source type="image/avif" srcset="/assets/img/shots/hero-800.avif 800w, /assets/img/shots/hero-1600.avif 1600w, /assets/img/shots/hero-2400.avif 2400w" sizes="(min-width: 1240px) 1160px, 94vw"><source type="image/webp" srcset="/assets/img/shots/hero-800.webp 800w, /assets/img/shots/hero-1600.webp 1600w, /assets/img/shots/hero-2400.webp 2400w" sizes="(min-width: 1240px) 1160px, 94vw"><img src="/assets/img/shots/hero.png" width="1600" height="1000" alt="Boundgate web interface showing the Firewall Policy list in Interface Pair View, with policies from the Internal zone to the DMZ, from the SD-WAN zone to the DMZ, for guests and for the Branch-Office tunnel" decoding="async" fetchpriority="high"></picture></figure>
+    <figure class="frame frame-hero" style="max-width: 1600px"><div class="frame-bar" aria-hidden="true"><span class="frame-dots"><i></i><i></i><i></i></span><span class="frame-url"><svg class="icon"><use href="#i-lock"/></svg>boundgate.example.com/ui/policy/policy</span></div><picture><source type="image/avif" srcset="/assets/img/shots/hero-800.avif 800w, /assets/img/shots/hero-1600.avif 1600w, /assets/img/shots/hero-2400.avif 2400w" sizes="(min-width: 1240px) 1160px, 94vw"><source type="image/webp" srcset="/assets/img/shots/hero-800.webp 800w, /assets/img/shots/hero-1600.webp 1600w, /assets/img/shots/hero-2400.webp 2400w" sizes="(min-width: 1240px) 1160px, 94vw"><img src="/assets/img/shots/hero.png" width="1600" height="1000" alt="Boundgate web interface showing the Firewall Policy list grouped by interface pair, with policies from the Internal zone to the DMZ, from the SD-WAN zone to the DMZ, for guests and for the Branch-Office tunnel" decoding="async" fetchpriority="high"></picture></figure>
   </div>
 </section>
 
@@ -272,11 +272,11 @@
     <div class="split">
       <div class="split-copy">
         <h3>Find the policy a connection matches</h3>
-        <p>The policy match tool takes an incoming interface, protocol, source, destination and ports, looks up the
+        <p>The Policy Test takes an incoming interface, protocol, source, destination and ports, looks up the
           outgoing interface in the routing table and names the policy that would decide. Every policy above it is
           listed with the reason it did not match.</p>
         <ul class="ticks">
-          <li>Interface Pair View or a single list by sequence</li>
+          <li>Grouped by interface pair, or one list in sequence order</li>
           <li>Counters per policy: hits, bytes, active sessions</li>
           <li><em>Show matching logs</em> opens the sessions a policy handled</li>
           <li>Create a policy directly from a logged session</li>
@@ -285,7 +285,7 @@
           <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
       </div>
       <div class="split-media">
-        <figure class="frame" style="max-width: 1046px"><div class="frame-bar" aria-hidden="true"><span class="frame-dots"><i></i><i></i><i></i></span><span class="frame-url"><svg class="icon"><use href="#i-lock"/></svg>boundgate.example.com/ui/policy/policy</span></div><picture><source type="image/avif" srcset="/assets/img/shots/policy-match-800.avif 800w, /assets/img/shots/policy-match-1600.avif 1600w, /assets/img/shots/policy-match-2092.avif 2092w" sizes="(min-width: 1240px) 760px, (min-width: 900px) 62vw, 94vw"><source type="image/webp" srcset="/assets/img/shots/policy-match-800.webp 800w, /assets/img/shots/policy-match-1600.webp 1600w, /assets/img/shots/policy-match-2092.webp 2092w" sizes="(min-width: 1240px) 760px, (min-width: 900px) 62vw, 94vw"><img src="/assets/img/shots/policy-match.png" width="1600" height="1224" alt="Policy match tool opened over the policy list: a TCP connection from the DMZ web server 192.0.2.130 to 203.0.113.80 port 443 is matched only by the Implicit Deny" decoding="async" loading="lazy"></picture></figure>
+        <figure class="frame" style="max-width: 1046px"><div class="frame-bar" aria-hidden="true"><span class="frame-dots"><i></i><i></i><i></i></span><span class="frame-url"><svg class="icon"><use href="#i-lock"/></svg>boundgate.example.com/ui/policy/policy</span></div><picture><source type="image/avif" srcset="/assets/img/shots/policy-match-800.avif 800w, /assets/img/shots/policy-match-1600.avif 1600w, /assets/img/shots/policy-match-2092.avif 2092w" sizes="(min-width: 1240px) 760px, (min-width: 900px) 62vw, 94vw"><source type="image/webp" srcset="/assets/img/shots/policy-match-800.webp 800w, /assets/img/shots/policy-match-1600.webp 1600w, /assets/img/shots/policy-match-2092.webp 2092w" sizes="(min-width: 1240px) 760px, (min-width: 900px) 62vw, 94vw"><img src="/assets/img/shots/policy-match.png" width="1600" height="1224" alt="Policy Test opened over the policy list: a TCP connection from the DMZ web server 192.0.2.130 to 203.0.113.80 port 443 is matched only by the Implicit Deny" decoding="async" loading="lazy"></picture></figure>
       </div>
     </div>
 
@@ -434,7 +434,7 @@
       <div class="split-copy">
         <h3>Monitors for every tunnel type</h3>
         <p>The IPsec, WireGuard and OpenVPN monitors show tunnel and phase state, connected users, traffic and uptime.
-          Tunnels can be brought up or down and sessions ended from there. The VPN location map places the firewall
+          Tunnels can be brought up or down and sessions ended from there. The VPN map places the firewall
           and its peers on a world map.</p>
       </div>
       <div class="split-media">

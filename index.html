@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Boundgate</title>
+<meta name="description" content="Boundgate is an open source firewall based on OPNsense, built around ordered policies between interfaces.">
+<meta name="color-scheme" content="light dark">
+<link rel="alternate" type="application/rss+xml" title="Boundgate announcements" href="/announcements.xml">
+<style>
+  :root {
+    --primary: #546e7a;
+    --on-primary: #ffffff;
+    --accent: #3f51b5;
+    --bg: #ffffff;
+    --fg: rgba(0, 0, 0, 0.87);
+    --fg-light: rgba(0, 0, 0, 0.62);
+    --card: #f5f6f8;
+    --border: rgba(0, 0, 0, 0.12);
+    --footer-bg: #263238;
+    --footer-fg: rgba(255, 255, 255, 0.78);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --primary: #37474f;
+      --accent: #8c9eff;
+      --bg: #1e2129;
+      --fg: rgba(226, 228, 233, 0.92);
+      --fg-light: rgba(226, 228, 233, 0.68);
+      --card: #262a35;
+      --border: rgba(226, 228, 233, 0.14);
+      --footer-bg: #14161c;
+    }
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--fg);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    font-size: 1rem;
+    line-height: 1.6;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+  }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover, a:focus { text-decoration: underline; }
+  header {
+    background: var(--primary);
+    color: var(--on-primary);
+    box-shadow: 0 0 0.2rem rgba(0, 0, 0, 0.1), 0 0.2rem 0.4rem rgba(0, 0, 0, 0.2);
+  }
+  .bar {
+    max-width: 61rem;
+    margin: 0 auto;
+    padding: 0 1.2rem;
+    height: 3rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .bar .name { font-size: 1.1rem; font-weight: 700; letter-spacing: 0.01em; }
+  .bar nav a { color: var(--on-primary); margin-left: 1.2rem; font-size: 0.9rem; opacity: 0.9; }
+  main { flex: 1; width: 100%; max-width: 61rem; margin: 0 auto; padding: 2.5rem 1.2rem 3rem; }
+  h1 { font-size: 2.2rem; font-weight: 300; margin: 0 0 1rem; letter-spacing: -0.01em; }
+  .lead { font-size: 1.1rem; max-width: 44rem; margin: 0 0 2.5rem; }
+  .links { display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: 1rem; margin: 0; padding: 0; list-style: none; }
+  .links a {
+    display: block;
+    height: 100%;
+    padding: 1rem 1.2rem;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 0.2rem;
+    color: var(--fg);
+  }
+  .links a:hover, .links a:focus { border-color: var(--accent); text-decoration: none; }
+  .links strong { display: block; color: var(--accent); font-weight: 600; }
+  .links span { display: block; font-size: 0.9rem; color: var(--fg-light); }
+  footer { background: var(--footer-bg); color: var(--footer-fg); font-size: 0.8rem; }
+  footer .inner { max-width: 61rem; margin: 0 auto; padding: 1rem 1.2rem; }
+  footer p { margin: 0.2rem 0; }
+  footer a { color: #ffffff; }
+</style>
+</head>
+<body>
+<header>
+  <div class="bar">
+    <span class="name">Boundgate</span>
+    <nav aria-label="Main">
+      <a href="https://docs.boundgate.org/">Documentation</a>
+      <a href="https://github.com/boundgate">Source code</a>
+    </nav>
+  </div>
+</header>
+<main>
+  <h1>Boundgate</h1>
+  <p class="lead">
+    Boundgate is an open source firewall based on OPNsense&reg;. It is policy based, like enterprise
+    firewalls: ordered policies name the incoming and outgoing interfaces and decide what is allowed,
+    traffic that no policy allows is denied, and source NAT is configured in one central table.
+    Boundgate follows the stable releases of its upstream platform and keeps its configuration format
+    and packages.
+  </p>
+  <ul class="links">
+    <li><a href="https://docs.boundgate.org/"><strong>Documentation</strong><span>docs.boundgate.org</span></a></li>
+    <li><a href="https://github.com/boundgate"><strong>Source code</strong><span>github.com/boundgate</span></a></li>
+    <li><a href="https://pkg.boundgate.org/"><strong>Package repository</strong><span>pkg.boundgate.org</span></a></li>
+  </ul>
+</main>
+<footer>
+  <div class="inner">
+    <p>Boundgate is open source software under the BSD 2-Clause licence.</p>
+    <p>OPNsense&reg; is a registered trademark of Deciso B.V. Boundgate is not affiliated with or endorsed by Deciso B.V.</p>
+  </div>
+</footer>
+</body>
+</html>

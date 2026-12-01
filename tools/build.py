@@ -8,6 +8,8 @@ usage:
 
 Placeholders in src/*.html:
   {{icons}}  {{footer}}  {{v}} (cache-busting hash of the CSS and JS)  {{header:<page>}} (site header)
+  {{hero_cta}}  hero buttons (Download first when downloads.json lists a release with images)
+  {{downloads}}  the download page body, from downloads.json (written by tools/downloads.py)
   {{frame:<name>|<alt text>|<eager|lazy>|<path shown in the address bar>}}  a screenshot in a browser frame
 """
 import hashlib
@@ -77,6 +79,113 @@ def frame(meta, name, alt, loading, path):
             f'alt="{alt}" decoding="async"{extra}></picture></figure>')
 
 
+def esc(text):
+    return (str(text).replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;").replace('"', "&quot;"))
+
+
+def size(n):
+    return "%d MB" % round(n / 1e6) if n >= 1e6 else "%d kB" % round(n / 1e3)
+
+
+def load_release():
+    path = os.path.join(ROOT, "downloads.json")
+    if not os.path.exists(path):
+        return None
+    return json.load(open(path)).get("release")
+
+
+def hero_cta(rel):
+    docs = ('<a class="btn btn-%s btn-lg" href="https://docs.boundgate.org/">Read the documentation'
+            '\n        <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>')
+    if not rel:
+        return (docs % "primary") + '\n      <a class="btn btn-ghost-dark btn-lg" href="/features/">See all features</a>'
+    return ('<a class="btn btn-primary btn-lg" href="/download/">Download Boundgate'
+            '\n        <svg class="icon" aria-hidden="true"><use href="#i-download"/></svg></a>\n      '
+            + (docs % "ghost-dark"))
+
+
+def downloads_body(rel):
+    if not rel:
+        return ('<section class="section section-content"><div class="wrap"><p class="section-lead">Installation '
+                'images are published with each release on <a class="text-link" '
+                'href="https://github.com/boundgate/core/releases">GitHub</a>.</p></div></section>')
+    v = esc(rel["version"])
+    rows = []
+    for f in rel["files"]:
+        rows.append(
+            '<tr><th scope="row"><a href="%s">%s</a><span class="dl-file">%s</span></th><td>%s</td><td>%s</td>'
+            '<td><code class="dl-sum">%s</code></td></tr>' % (
+                esc(f["url"]), esc(f["title"]), esc(f["name"]), esc(f["use"]), size(f["size"]), esc(f["sha256"])))
+    pkgs = ""
+    if rel.get("packages"):
+        pkgs = (' The release\'s packages are also available as <a class="text-link" href="%s">one archive</a>; '
+                'firewalls install them from the package repository.' % esc(rel["packages"]))
+    return """<section class="section section-content" id="images" aria-labelledby="images-title">
+  <div class="wrap">
+    <header class="section-head">
+      <p class="section-bar">Release %(v)s</p>
+      <h2 id="images-title">Installation images</h2>
+      <p class="section-lead">Boundgate %(v)s for 64-bit x86 (amd64), published %(date)s.
+        <a class="text-link" href="%(notes)s">Release notes<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></p>
+    </header>
+    <div class="dl-table-wrap">
+    <table class="dl-table">
+      <thead><tr><th scope="col">Image</th><th scope="col">For</th><th scope="col">Size</th><th scope="col">SHA-256</th></tr></thead>
+      <tbody>
+      %(rows)s
+      </tbody>
+    </table>
+    </div>
+    <p class="note">The <code>.bz2</code> images are compressed: decompress them before use (<code>bunzip2</code>, or 7-Zip
+      on Windows).%(pkgs)s</p>
+  </div>
+</section>
+
+<section class="section section-content" id="verify" aria-labelledby="verify-title">
+  <div class="wrap">
+    <header class="section-head">
+      <p class="section-bar">Verify</p>
+      <h2 id="verify-title">Check the download before you use it</h2>
+      <p class="section-lead"><a class="text-link" href="%(sums)s">SHA256SUMS</a> lists the checksum of every file of the
+        release; <a class="text-link" href="%(sig)s">SHA256SUMS.sig</a> is its signature by the Boundgate release key.</p>
+    </header>
+<pre class="dl-code"><code>curl -LO %(sums)s
+curl -LO %(sig)s
+curl -LO https://raw.githubusercontent.com/boundgate/core/boundgate/boundgate/ci/release/allowed_signers
+ssh-keygen -Y verify -f allowed_signers -I boundgate-release -n file -s SHA256SUMS.sig &lt; SHA256SUMS
+sha256sum -c --ignore-missing SHA256SUMS</code></pre>
+    <p class="note">On macOS use <code>shasum -a 256 -c --ignore-missing SHA256SUMS</code>. The release key is the SSH key
+      <code>SHA256:8Ke/huj/F53Tkx/pDu+nwiEdft/1AAn22cEd35JZRk0</code>, listed as &ldquo;Boundgate release signing&rdquo;
+      among the <a class="text-link" href="https://api.github.com/users/boundgate/ssh_signing_keys">signing keys of the
+      Boundgate account</a>.</p>
+  </div>
+</section>
+
+<section class="section section-content" id="install" aria-labelledby="install-title">
+  <div class="wrap">
+    <header class="section-head">
+      <p class="section-bar">Install</p>
+      <h2 id="install-title">From image to first login</h2>
+    </header>
+    <ol class="points dl-steps">
+      <li class="point"><h3><span class="point-num">1</span>Write the image</h3>
+        <p>Write a USB image to the whole stick, for example
+        <code>dd if=Boundgate-%(v)s-vga-amd64.img of=/dev/&lt;stick&gt; bs=1M</code>, or attach the ISO as virtual
+        media. The virtual machine disk is used as it is.</p></li>
+      <li class="point"><h3><span class="point-num">2</span>Run the installer</h3>
+        <p>Boot from the medium and log in as <code>installer</code> with password <code>opnsense</code>. Choose UFS or
+        ZFS and the target disk. The nano and virtual machine images need no installation.</p></li>
+      <li class="point"><h3><span class="point-num">3</span>Sign in</h3>
+        <p>The web interface is on <code>https://192.168.1.1</code> on the LAN port. Sign in as <code>root</code> with
+        password <code>opnsense</code> and change the password.</p></li>
+    </ol>
+    <p class="note">Firewalls already running Boundgate update from System &gt; Firmware; the images are for new
+      installations.</p>
+  </div>
+</section>""" % {"v": v, "date": esc(rel["date"]), "notes": esc(rel["notes"]), "rows": "\n      ".join(rows),
+                 "sums": esc(rel["sums"]), "sig": esc(rel["signature"]), "pkgs": pkgs}
+
+
 def html():
     meta = json.load(open(os.path.join(SHOTS, "shots.json")))
     h = hashlib.sha256()
@@ -86,12 +195,17 @@ def html():
     parts = {k: open(os.path.join(ROOT, "src", "partials", f)).read().strip()
              for k, f in (("icons", "icons.svg"), ("footer", "footer.html"))}
     header = open(os.path.join(ROOT, "src", "partials", "header.html")).read().strip()
-    for page, out in (("index.html", "index.html"), ("404.html", "404.html"), ("features.html", "features/index.html")):
+    rel = load_release()
+    pages = (("index.html", "index.html"), ("404.html", "404.html"), ("features.html", "features/index.html"),
+             ("download.html", "download/index.html"))
+    for page, out in pages:
         s = open(os.path.join(ROOT, "src", page)).read()
         # {{header:<page>}}: the site header; on the home page the section links stay in-page
         s = re.sub(r"\{\{header:([a-z0-9]+)\}\}", lambda m: header.replace(
             "{{base}}", "" if m.group(1) == "index" else "/").replace(
-            "{{features_current}}", ' class="is-active" aria-current="page"' if m.group(1) == "features" else ""), s)
+            "{{features_current}}", ' class="is-active" aria-current="page"' if m.group(1) == "features" else "").replace(
+            "{{download_current}}", ' class="is-active" aria-current="page"' if m.group(1) == "download" else ""), s)
+        s = s.replace("{{hero_cta}}", hero_cta(rel)).replace("{{downloads}}", downloads_body(rel))
         s = re.sub(r"\{\{frame:([^|]+)\|([^|]+)\|([^|]+)\|([^}]+)\}\}",
                    lambda m: frame(meta, m.group(1), m.group(2), m.group(3), m.group(4)), s)
         s = s.replace("{{v}}", v)

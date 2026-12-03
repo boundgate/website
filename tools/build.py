@@ -116,10 +116,6 @@ def downloads_body(rel):
             '<tr><th scope="row"><a href="%s">%s</a><span class="dl-file">%s</span></th><td>%s</td><td>%s</td>'
             '<td><code class="dl-sum">%s</code></td></tr>' % (
                 esc(f["url"]), esc(f["title"]), esc(f["name"]), esc(f["use"]), size(f["size"]), esc(f["sha256"])))
-    pkgs = ""
-    if rel.get("packages"):
-        pkgs = (' The release\'s packages are also available as <a class="text-link" href="%s">one archive</a>; '
-                'firewalls install them from the package repository.' % esc(rel["packages"]))
     return """<section class="section section-content" id="images" aria-labelledby="images-title">
   <div class="wrap">
     <header class="section-head">
@@ -137,7 +133,7 @@ def downloads_body(rel):
     </table>
     </div>
     <p class="note">The <code>.bz2</code> images are compressed: decompress them before use (<code>bunzip2</code>, or 7-Zip
-      on Windows).%(pkgs)s</p>
+      on Windows).</p>
   </div>
 </section>
 
@@ -173,17 +169,18 @@ sha256sum -c --ignore-missing SHA256SUMS</code></pre>
         <code>dd if=Boundgate-%(v)s-vga-amd64.img of=/dev/&lt;stick&gt; bs=1M</code>, or attach the ISO as virtual
         media. The virtual machine disk is used as it is.</p></li>
       <li class="point"><h3><span class="point-num">2</span>Run the installer</h3>
-        <p>Boot from the medium and log in as <code>installer</code> with password <code>opnsense</code>. Choose UFS or
+        <p>Boot from the medium and log in as <code>installer</code> with password <code>boundgate</code>. Choose UFS or
         ZFS and the target disk. The nano and virtual machine images need no installation.</p></li>
       <li class="point"><h3><span class="point-num">3</span>Sign in</h3>
         <p>The web interface is on <code>https://192.168.1.1</code> on the LAN port. Sign in as <code>root</code> with
-        password <code>opnsense</code> and change the password.</p></li>
+        password <code>boundgate</code> and change the password.</p></li>
     </ol>
-    <p class="note">Firewalls already running Boundgate update from System &gt; Firmware; the images are for new
+    <p class="note">Default login: <code>root</code> / <code>boundgate</code> (console, SSH and web interface).
+      Firewalls already running Boundgate update from System &gt; Firmware; the images are for new
       installations.</p>
   </div>
 </section>""" % {"v": v, "date": esc(rel["date"]), "notes": esc(rel["notes"]), "rows": "\n      ".join(rows),
-                 "sums": esc(rel["sums"]), "sig": esc(rel["signature"]), "pkgs": pkgs}
+                 "sums": esc(rel["sums"]), "sig": esc(rel["signature"])}
 
 
 def html():

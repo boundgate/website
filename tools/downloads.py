@@ -29,7 +29,7 @@ KINDS = [
      "Ready-to-run system for a USB stick, SD/CF card or SSD; grows to the size of the medium on first boot. "
      "Serial console with VGA as second console."),
     ("vm", "vm-amd64.qcow2", "Virtual machine disk",
-     "Preinstalled qcow2 disk (20 GB, UEFI and BIOS) for KVM, Proxmox VE and other hypervisors."),
+     "Preinstalled qcow2 disk (20 GB, UEFI and BIOS) for KVM-based and other hypervisors."),
 ]
 
 
@@ -73,6 +73,12 @@ def main():
                           "url": assets[name]["browser_download_url"], "sha256": sums[name]})
         else:
             pkgs = "Boundgate-%s-packages-amd64.tar" % version
+            if pkgs in assets and pkgs in sums:
+                files.append({"kind": "packages", "title": "Packages archive",
+                              "use": "The packages of this release. Firewalls install them from the signed package "
+                                     "repository; the archive is for offline use and reference.",
+                              "name": pkgs, "size": assets[pkgs]["size"],
+                              "url": assets[pkgs]["browser_download_url"], "sha256": sums[pkgs]})
             result = {"release": {
                 "version": version,
                 "tag": rel["tag_name"],

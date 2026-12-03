@@ -20,9 +20,9 @@ API = "https://api.github.com/repos/%s/releases?per_page=30" % REPO
 PUBLISHERS = {"boundgate", "github-actions[bot]"}
 KINDS = [
     ("dvd", "dvd-amd64.iso.bz2", "ISO installer",
-     "Installer and live system for DVD or virtual media (UEFI and BIOS), VGA console."),
+     "Installer and live system for DVD or virtual media (UEFI and BIOS), VGA and serial console (115200 baud)."),
     ("vga", "vga-amd64.img.bz2", "USB installer (VGA)",
-     "Installer and live system for a USB stick (UEFI and BIOS), VGA console."),
+     "Installer and live system for a USB stick (UEFI and BIOS), VGA and serial console (115200 baud)."),
     ("serial", "serial-amd64.img.bz2", "USB installer (serial)",
      "Installer and live system for a USB stick (UEFI and BIOS), serial console at 115200 baud."),
     ("nano", "nano-amd64.img.bz2", "Preinstalled (nano)",

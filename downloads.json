@@ -9,7 +9,7 @@
     "size": 623954514,
     "title": "ISO installer",
     "url": "https://github.com/boundgate/core/releases/download/v2026.12.031333/Boundgate-2026.12.031333-dvd-amd64.iso.bz2",
-    "use": "Installer and live system for DVD or virtual media (UEFI and BIOS), VGA console."
+    "use": "Installer and live system for DVD or virtual media (UEFI and BIOS), VGA and serial console (115200 baud)."
    },
    {
     "kind": "vga",
@@ -18,7 +18,7 @@
     "size": 624212476,
     "title": "USB installer (VGA)",
     "url": "https://github.com/boundgate/core/releases/download/v2026.12.031333/Boundgate-2026.12.031333-vga-amd64.img.bz2",
-    "use": "Installer and live system for a USB stick (UEFI and BIOS), VGA console."
+    "use": "Installer and live system for a USB stick (UEFI and BIOS), VGA and serial console (115200 baud)."
    },
    {
     "kind": "serial",

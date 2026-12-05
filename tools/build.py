@@ -212,8 +212,8 @@ sha256sum -c --ignore-missing SHA256SUMS</code></pre>
         password <code>boundgate</code> and change the password.</p></li>
     </ol>
     <p class="note">Default login: <code>root</code> / <code>boundgate</code> (console, SSH and web interface).
-      Firewalls already running Boundgate update from System &gt; Firmware (to Mature releases, unless the
-      Feature channel is selected there); the images are for new installations.</p>
+      Firewalls already running Boundgate update to Mature releases from System &gt; Firmware; the images are
+      for new installations.</p>
   </div>
 </section>""" % {"v": v, "date": esc(rel["date"]), "notes": esc(rel["notes"]), "rows": "\n      ".join(rows),
                  "sums": esc(rel["sums"]), "sig": esc(rel["signature"])}

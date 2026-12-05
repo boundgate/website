@@ -96,15 +96,15 @@
     </header>
     <ol class="points dl-steps">
       <li class="point"><h3><span class="point-num">3</span>Write the image</h3>
-        <p>Decompress the <code>.bz2</code> file and write it to the whole USB stick, for example with
-        <code>dd if=&lt;image&gt;.img of=/dev/&lt;stick&gt; bs=1M</code> or a disk imaging tool. For a virtual machine,
-        attach the ISO as a virtual CD/DVD drive or use the qcow2 disk as the system disk.</p></li>
-      <li class="point"><h3><span class="point-num">4</span>Boot the installer</h3>
-        <p>Boot the firewall from the medium (UEFI or BIOS). The live system starts with a working default
-        configuration. Log in on the console as <code>installer</code> with password <code>boundgate</code>.</p></li>
-      <li class="point"><h3><span class="point-num">5</span>Install to disk</h3>
-        <p>Choose ZFS or UFS and the target disk, confirm, and reboot without the installation medium. The virtual
-        machine disk and the nano image skip this step.</p></li>
+        <p>Write the image to a USB stick with <a class="text-link" href="https://etcher.balena.io/">balenaEtcher</a>,
+        which reads the <code>.bz2</code> file directly. The <a class="text-link"
+        href="https://docs.boundgate.org/latest/getting-started/install/">installation guide</a> covers checking the
+        download, other tools, the command line and virtual machines.</p></li>
+      <li class="point"><h3><span class="point-num">4</span>Boot and install</h3>
+        <p>Boot the firewall from the USB stick, log in as <code>installer</code> with password <code>boundgate</code>
+        and follow the installer. The <a class="text-link"
+        href="https://docs.boundgate.org/latest/getting-started/install/#step-6-install-to-disk">installation guide</a>
+        explains each step.</p></li>
     </ol>
   </div>
 </section>
@@ -112,7 +112,7 @@
 <section class="section" id="first-login" aria-labelledby="login-title">
   <div class="wrap">
     <header class="section-head">
-      <p class="section-bar">Step 6</p>
+      <p class="section-bar">Step 5</p>
       <h2 id="login-title">Sign in for the first time</h2>
       <p class="section-lead">After the first boot the WAN interface requests an address by DHCP and the LAN interface
         serves the network <code>192.168.1.0/24</code> with DHCP.</p>
@@ -121,7 +121,7 @@
       <li>Assign the network ports to WAN and LAN on the console if the defaults do not match the cabling (option 1
         of the console menu).</li>
       <li>Connect a computer to the LAN port and open <code>https://192.168.1.1</code>.</li>
-      <li>Sign in as <code>root</code> with password <code>boundgate</code>. The same login works on the console and
+      <li>Sign in as <code>root</code> with the password set in the installer (<code>boundgate</code> on the preinstalled images). The same login works on the console and
         over SSH.</li>
     </ul>
   </div>
@@ -130,7 +130,7 @@
 <section class="section section-content" id="setup-wizard" aria-labelledby="wizard-title">
   <div class="wrap">
     <header class="section-head">
-      <p class="section-bar">Step 7</p>
+      <p class="section-bar">Step 6</p>
       <h2 id="wizard-title">Complete the setup wizard</h2>
       <p class="section-lead">The setup wizard opens after the first sign-in. It sets the host name and domain, DNS
         servers and time zone, the WAN connection type, the LAN address and a new <code>root</code> password.</p>

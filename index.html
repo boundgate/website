@@ -116,6 +116,7 @@
 <link rel="stylesheet" href="/assets/brand-tokens.css?v=58637f0749">
 <link rel="stylesheet" href="/assets/css/site.css?v=58637f0749">
 <script src="/assets/js/site.js?v=58637f0749" defer></script>
+<script defer src="https://cloud.umami.is/script.js" data-website-id="aea9f0e9-55da-4c23-a4ff-88703d5316cd" data-domains="boundgate.org,docs.boundgate.org,pkg.boundgate.org" data-exclude-search="true" data-do-not-track="true"></script>
 </head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
@@ -171,12 +172,12 @@
         <li><a href="/features/">Features</a></li>
         <li><a href="/get-started/">Get started</a></li>
         <li><a href="/hardware/">Hardware</a></li>
-        <li><a href="/download/">Download</a></li>
+        <li><a href="/download/" data-umami-event="download-click">Download</a></li>
       </ul>
       <div class="nav-actions">
-        <a class="btn btn-ghost-dark btn-sm" href="https://github.com/boundgate/core">
+        <a class="btn btn-ghost-dark btn-sm" href="https://github.com/boundgate/core" data-umami-event="github-click">
           <svg class="icon" aria-hidden="true"><use href="#i-github"/></svg>GitHub</a>
-        <a class="btn btn-primary btn-sm" href="https://docs.boundgate.org/">Documentation</a>
+        <a class="btn btn-primary btn-sm" href="https://docs.boundgate.org/" data-umami-event="docs-click">Documentation</a>
       </div>
     </nav>
   </div>
@@ -193,9 +194,9 @@
       where traffic arrives and leaves, what it may reach, how it is inspected and what is logged, without
       licences, subscriptions or feature tiers.</p>
     <div class="cta-row">
-      <a class="btn btn-primary btn-lg" href="/download/">Download Boundgate
+      <a class="btn btn-primary btn-lg" href="/download/" data-umami-event="download-click">Download Boundgate
         <svg class="icon" aria-hidden="true"><use href="#i-download"/></svg></a>
-      <a class="btn btn-ghost-dark btn-lg" href="https://docs.boundgate.org/">Read the documentation
+      <a class="btn btn-ghost-dark btn-lg" href="https://docs.boundgate.org/" data-umami-event="docs-click">Read the documentation
         <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
     </div>
     <ul class="hero-facts" aria-label="Key facts">
@@ -254,7 +255,7 @@
         <span class="card-icon"><svg class="icon" aria-hidden="true"><use href="#i-nat"/></svg></span>
         <h3>NAT</h3>
         <p>Source NAT on each policy, or an optional Central SNAT table, with IP pools, NAT66, NAT64 and NAT46.</p>
-        <a class="card-link" href="https://docs.boundgate.org/latest/guides/central-snat/">NAT guide</a>
+        <a class="card-link" href="https://docs.boundgate.org/latest/guides/central-snat/" data-umami-event="docs-click">NAT guide</a>
       </li>
       <li class="card">
         <span class="card-icon"><svg class="icon" aria-hidden="true"><use href="#i-server"/></svg></span>
@@ -395,7 +396,7 @@
           <li><em>Show matching logs</em> opens the sessions a policy handled</li>
           <li>Create a policy directly from a logged session</li>
         </ul>
-        <a class="text-link" href="https://docs.boundgate.org/latest/guides/firewall-policy/">Firewall Policy guide
+        <a class="text-link" href="https://docs.boundgate.org/latest/guides/firewall-policy/" data-umami-event="docs-click">Firewall Policy guide
           <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
       </div>
       <div class="split-media">
@@ -426,19 +427,19 @@
         <h3><svg class="icon" aria-hidden="true"><use href="#i-nat"/></svg>NAT</h3>
         <p>Source NAT is set on the policy that allows the traffic. As an option, a Central SNAT table translates
           traffic independently of the policies, to the interface address, a fixed address or an IP pool.</p>
-        <a class="text-link" href="https://docs.boundgate.org/latest/guides/central-snat/">NAT guide</a>
+        <a class="text-link" href="https://docs.boundgate.org/latest/guides/central-snat/" data-umami-event="docs-click">NAT guide</a>
       </div>
       <div class="mini">
         <h3><svg class="icon" aria-hidden="true"><use href="#i-server"/></svg>Local-In policies</h3>
         <p>Traffic addressed to the firewall has its own policies, with administrative access opened per interface.
           Changes are applied with a 60-second rollback timer, so a mistake cannot lock you out.</p>
-        <a class="text-link" href="https://docs.boundgate.org/latest/guides/local-in-policy/">Local-In Policy guide</a>
+        <a class="text-link" href="https://docs.boundgate.org/latest/guides/local-in-policy/" data-umami-event="docs-click">Local-In Policy guide</a>
       </div>
       <div class="mini">
         <h3><svg class="icon" aria-hidden="true"><use href="#i-zone"/></svg>Interfaces &amp; zones</h3>
         <p>Ports, VLANs and tunnels are grouped into zones, so one policy covers several networks. Interfaces carry
           their DHCP, DHCPv6 and router advertisement settings.</p>
-        <a class="text-link" href="https://docs.boundgate.org/latest/guides/interfaces-zones/">Interfaces &amp; Zones guide</a>
+        <a class="text-link" href="https://docs.boundgate.org/latest/guides/interfaces-zones/" data-umami-event="docs-click">Interfaces &amp; Zones guide</a>
       </div>
     </div>
   </div>
@@ -484,7 +485,7 @@
         </ul>
         <p class="note">Built on established open source engines: Suricata, Squid, ClamAV and Unbound, with free
           threat-intelligence feeds and open rule sets.</p>
-        <a class="text-link" href="https://docs.boundgate.org/latest/guides/security-profiles/">Security Profiles guide
+        <a class="text-link" href="https://docs.boundgate.org/latest/guides/security-profiles/" data-umami-event="docs-click">Security Profiles guide
           <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
       </div>
       <div class="split-media">
@@ -516,7 +517,7 @@
             <dd>Match source, destination, service, internet service or ToS and choose a member manually, by best
               quality or by lowest cost within the SLA.</dd></div>
         </dl>
-        <a class="text-link" href="https://docs.boundgate.org/latest/guides/sd-wan/">SD-WAN guide
+        <a class="text-link" href="https://docs.boundgate.org/latest/guides/sd-wan/" data-umami-event="docs-click">SD-WAN guide
           <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
       </div>
       <div class="split-media">
@@ -535,19 +536,19 @@
         <h3>IPsec</h3>
         <p>Route-based site-to-site tunnels, each with its own tunnel interface, and dial-up tunnels for remote
           users with EAP sign-in for a user group, client address ranges and split tunnelling.</p>
-        <a class="text-link" href="https://docs.boundgate.org/latest/guides/vpn/ipsec/">IPsec guide</a>
+        <a class="text-link" href="https://docs.boundgate.org/latest/guides/vpn/ipsec/" data-umami-event="docs-click">IPsec guide</a>
       </li>
       <li class="vpn-card">
         <h3>WireGuard</h3>
         <p>Remote-access devices linked to users, so policies can match them by user. <em>Add device</em> shows the
           configuration as a QR code or file. Site-to-site peers are supported too.</p>
-        <a class="text-link" href="https://docs.boundgate.org/latest/guides/vpn/wireguard/">WireGuard guide</a>
+        <a class="text-link" href="https://docs.boundgate.org/latest/guides/vpn/wireguard/" data-umami-event="docs-click">WireGuard guide</a>
       </li>
       <li class="vpn-card">
         <h3>OpenVPN</h3>
         <p>Server and client instances for remote access or site-to-site, with client overrides per user, group or
           certificate and a client configuration download.</p>
-        <a class="text-link" href="https://docs.boundgate.org/latest/guides/vpn/openvpn/">OpenVPN guide</a>
+        <a class="text-link" href="https://docs.boundgate.org/latest/guides/vpn/openvpn/" data-umami-event="docs-click">OpenVPN guide</a>
       </li>
     </ul>
     <div class="split split-reverse">
@@ -586,7 +587,7 @@
             <dd>Per interface, for IPv4 and IPv6, with an HTTPS login page, user group restrictions, timeouts and
               exemptions. Supports operating-system portal detection and RFC 8908.</dd></div>
         </dl>
-        <a class="text-link" href="https://docs.boundgate.org/latest/guides/users-authentication/">Users &amp; Authentication guide
+        <a class="text-link" href="https://docs.boundgate.org/latest/guides/users-authentication/" data-umami-event="docs-click">Users &amp; Authentication guide
           <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
       </div>
       <div class="split-media">
@@ -621,7 +622,7 @@
           <div><dt>WiFi clients</dt>
             <dd>Signal, band, standard, user and traffic per client, with disconnect and temporary block.</dd></div>
         </dl>
-        <a class="text-link" href="https://docs.boundgate.org/latest/guides/wifi-controller/">WiFi Controller guide
+        <a class="text-link" href="https://docs.boundgate.org/latest/guides/wifi-controller/" data-umami-event="docs-click">WiFi Controller guide
           <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
       </div>
       <div class="split-media">
@@ -671,27 +672,27 @@
         <svg class="icon" aria-hidden="true"><use href="#i-scale"/></svg>
         <h3>BSD 2-Clause licence</h3>
         <p>Boundgate is distributed under the BSD 2-Clause licence. Third-party packages keep their own licences.</p>
-        <a href="https://github.com/boundgate/core/blob/HEAD/LICENSE">Licence text</a>
+        <a href="https://github.com/boundgate/core/blob/HEAD/LICENSE" data-umami-event="github-click">Licence text</a>
       </li>
       <li class="oss-card">
         <svg class="icon" aria-hidden="true"><use href="#i-layers"/></svg>
         <h3>Built on OPNsense and FreeBSD</h3>
         <p>Boundgate is based on OPNsense<sup>&reg;</sup>, which in turn is based on FreeBSD, and follows the stable
           releases of that platform. Upstream copyright notices are kept in the source and the web interface.</p>
-        <a href="https://docs.boundgate.org/latest/about/">About Boundgate</a>
+        <a href="https://docs.boundgate.org/latest/about/" data-umami-event="docs-click">About Boundgate</a>
       </li>
       <li class="oss-card">
         <svg class="icon" aria-hidden="true"><use href="#i-github"/></svg>
         <h3>Source on GitHub</h3>
         <p>Firewall core, documentation, package repository and this website are developed in public repositories.</p>
-        <a href="https://github.com/boundgate">github.com/boundgate</a>
+        <a href="https://github.com/boundgate" data-umami-event="github-click">github.com/boundgate</a>
       </li>
       <li class="oss-card">
         <svg class="icon" aria-hidden="true"><use href="#i-key"/></svg>
         <h3>Signed packages</h3>
         <p>Firewalls install and update Boundgate packages from pkg.boundgate.org and accept a catalogue only when
           its signing key is in their trusted fingerprint list.</p>
-        <a href="https://pkg.boundgate.org/">Package repository</a>
+        <a href="https://pkg.boundgate.org/" data-umami-event="packages-click">Package repository</a>
       </li>
     </ul>
     <p class="fine-print">OPNsense<sup>&reg;</sup> is a registered trademark of Deciso B.V.; Boundgate is an
@@ -727,7 +728,7 @@
     <div class="cta-row">
       <a class="btn btn-primary btn-lg" href="/get-started/">Get started
         <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-      <a class="btn btn-default btn-lg" href="https://docs.boundgate.org/">Read the documentation</a>
+      <a class="btn btn-default btn-lg" href="https://docs.boundgate.org/" data-umami-event="docs-click">Read the documentation</a>
     </div>
   </div>
 </section>
@@ -746,7 +747,7 @@
         <li><a href="/features/">Features</a></li>
         <li><a href="/get-started/">Get started</a></li>
         <li><a href="/hardware/">Hardware requirements</a></li>
-        <li><a href="/download/">Download</a></li>
+        <li><a href="/download/" data-umami-event="download-click">Download</a></li>
         <li><a href="/#policies">Firewall policies</a></li>
         <li><a href="/#security">Security profiles</a></li>
         <li><a href="/#networking">SD-WAN &amp; VPN</a></li>
@@ -757,23 +758,24 @@
     <nav class="footer-col" aria-label="Resources">
       <h2>Resources</h2>
       <ul>
-        <li><a href="https://docs.boundgate.org/">Documentation</a></li>
-        <li><a href="https://docs.boundgate.org/latest/release-notes/">Release notes</a></li>
-        <li><a href="https://pkg.boundgate.org/">Package repository</a></li>
+        <li><a href="https://docs.boundgate.org/" data-umami-event="docs-click">Documentation</a></li>
+        <li><a href="https://docs.boundgate.org/latest/release-notes/" data-umami-event="docs-click">Release notes</a></li>
+        <li><a href="https://pkg.boundgate.org/" data-umami-event="packages-click">Package repository</a></li>
         <li><a href="/announcements.xml">Announcements (RSS)</a></li>
       </ul>
     </nav>
     <nav class="footer-col" aria-label="Project">
       <h2>Project</h2>
       <ul>
-        <li><a href="https://github.com/boundgate">GitHub</a></li>
-        <li><a href="https://github.com/boundgate/core/security/policy">Security policy</a></li>
-        <li><a href="https://github.com/boundgate/core/issues">Report a problem</a></li>
+        <li><a href="https://github.com/boundgate" data-umami-event="github-click">GitHub</a></li>
+        <li><a href="https://github.com/boundgate/core/security/policy" data-umami-event="github-click">Security policy</a></li>
+        <li><a href="https://github.com/boundgate/core/issues" data-umami-event="github-click">Report a problem</a></li>
+        <li><a href="/privacy/">Privacy</a></li>
       </ul>
     </nav>
   </div>
   <div class="wrap footer-bottom">
-    <p>Boundgate is released under the <a href="https://github.com/boundgate/core/blob/HEAD/LICENSE">BSD 2-Clause licence</a>.</p>
+    <p>Boundgate is released under the <a href="https://github.com/boundgate/core/blob/HEAD/LICENSE" data-umami-event="github-click">BSD 2-Clause licence</a>.</p>
     <p>&copy; 2026 Boundgate contributors</p>
   </div>
 </footer>

@@ -13,6 +13,9 @@ Placeholders in src/*.html:
   {{hero_cta}}  hero buttons (Download first when downloads.json lists a release with images)
   {{downloads}}  the download page body, from downloads.json (written by tools/downloads.py)
   {{frame:<name>|<alt text>|<eager|lazy>|<path shown in the address bar>}}  a screenshot in a browser frame
+
+Every page also gets the Umami analytics script before </head> (ANALYTICS) and Umami event attributes on links to
+the download page, the documentation, the package repository and GitHub (tag_events()).
 """
 import hashlib
 import json
@@ -25,6 +28,15 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SHOTS = os.path.join(ROOT, "assets", "img", "shots")
 WIDTHS = (800, 1600, 2400)
 HOST = "boundgate.example.com"
+# Umami Cloud: one website for boundgate.org, docs.boundgate.org and pkg.boundgate.org (see /privacy/)
+ANALYTICS = ('<script defer src="https://cloud.umami.is/script.js" data-website-id="aea9f0e9-55da-4c23-a4ff-88703d5316cd" '
+             'data-domains="boundgate.org,docs.boundgate.org,pkg.boundgate.org" data-exclude-search="true" '
+             'data-do-not-track="true"></script>')
+# link target -> Umami event name, first match wins; links that already carry data-umami-event are left alone
+EVENTS = ((re.compile(r"^/download/"), "download-click"),
+          (re.compile(r"^https://docs\.boundgate\.org/"), "docs-click"),
+          (re.compile(r"^https://pkg\.boundgate\.org/"), "packages-click"),
+          (re.compile(r"^https://github\.com/boundgate(/|$)"), "github-click"))
 
 
 def images(src):
@@ -81,6 +93,25 @@ def frame(meta, name, alt, loading, path):
             f'alt="{alt}" decoding="async"{extra}></picture></figure>')
 
 
+def tag_events(s):
+    def tag(m):
+        a = m.group(0)
+        href = re.search(r'\bhref="([^"]*)"', a)
+        if not href or "data-umami-event" in a:
+            return a
+        for pat, name in EVENTS:
+            if pat.search(href.group(1)):
+                return a[:-1] + f' data-umami-event="{name}">'
+        return a
+    return re.sub(r"<a\b[^>]*>", tag, s)
+
+
+def image_type(name):
+    """Boundgate-<version>-<type>-amd64.<ext> -> <type> (dvd, vga, serial, nano, vm, packages)"""
+    m = re.match(r"Boundgate-[^-]+-([a-z0-9]+)-", name)
+    return m.group(1) if m else "other"
+
+
 def esc(text):
     return (str(text).replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;").replace('"', "&quot;"))
 
@@ -115,9 +146,9 @@ def downloads_body(rel):
     rows = []
     for f in rel["files"]:
         rows.append(
-            '<tr><th scope="row"><a href="%s">%s</a><span class="dl-file">%s</span></th><td>%s</td><td>%s</td>'
+            '<tr><th scope="row"><a href="%s" data-umami-event="download-click" data-umami-event-image="%s">%s</a><span class="dl-file">%s</span></th><td>%s</td><td>%s</td>'
             '<td><code class="dl-sum">%s</code></td></tr>' % (
-                esc(f["url"]), esc(f["title"]), esc(f["name"]), esc(f["use"]), size(f["size"]), esc(f["sha256"])))
+                esc(f["url"]), esc(image_type(f["name"])), esc(f["title"]), esc(f["name"]), esc(f["use"]), size(f["size"]), esc(f["sha256"])))
     return """<section class="section section-content" id="images" aria-labelledby="images-title">
   <div class="wrap">
     <header class="section-head">
@@ -220,7 +251,7 @@ def html():
     rel = load_release()
     pages = (("index.html", "index.html"), ("404.html", "404.html"), ("features.html", "features/index.html"),
              ("download.html", "download/index.html"), ("get-started.html", "get-started/index.html"),
-             ("hardware.html", "hardware/index.html"))
+             ("hardware.html", "hardware/index.html"), ("privacy.html", "privacy/index.html"))
     for page, out in pages:
         s = open(os.path.join(ROOT, "src", page)).read()
         # {{header:<page>}}: the site header, with the link of the current page marked
@@ -235,6 +266,7 @@ def html():
         s = s.replace("{{v}}", v)
         for k, val in parts.items():
             s = s.replace("{{" + k + "}}", val)
+        s = tag_events(s).replace("</head>", ANALYTICS + "\n</head>", 1)
         left = re.findall(r"\{\{[^}]*\}\}", s)
         if left:
             sys.exit(f"{page}: unresolved {left}")

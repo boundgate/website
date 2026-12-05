@@ -52,6 +52,7 @@
 <link rel="stylesheet" href="/assets/brand-tokens.css?v=58637f0749">
 <link rel="stylesheet" href="/assets/css/site.css?v=58637f0749">
 <script src="/assets/js/site.js?v=58637f0749" defer></script>
+<script defer src="https://cloud.umami.is/script.js" data-website-id="aea9f0e9-55da-4c23-a4ff-88703d5316cd" data-domains="boundgate.org,docs.boundgate.org,pkg.boundgate.org" data-exclude-search="true" data-do-not-track="true"></script>
 </head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
@@ -107,12 +108,12 @@
         <li><a href="/features/">Features</a></li>
         <li><a href="/get-started/" class="is-active" aria-current="page">Get started</a></li>
         <li><a href="/hardware/">Hardware</a></li>
-        <li><a href="/download/">Download</a></li>
+        <li><a href="/download/" data-umami-event="download-click">Download</a></li>
       </ul>
       <div class="nav-actions">
-        <a class="btn btn-ghost-dark btn-sm" href="https://github.com/boundgate/core">
+        <a class="btn btn-ghost-dark btn-sm" href="https://github.com/boundgate/core" data-umami-event="github-click">
           <svg class="icon" aria-hidden="true"><use href="#i-github"/></svg>GitHub</a>
-        <a class="btn btn-primary btn-sm" href="https://docs.boundgate.org/">Documentation</a>
+        <a class="btn btn-primary btn-sm" href="https://docs.boundgate.org/" data-umami-event="docs-click">Documentation</a>
       </div>
     </nav>
   </div>
@@ -164,7 +165,7 @@
       <div><dt>Preinstalled (nano)</dt><dd>A ready-to-run system for a USB stick, SD/CF card or SSD; no installation
         needed.</dd></div>
     </dl>
-    <a class="text-link" href="/download/">Go to the downloads<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+    <a class="text-link" href="/download/" data-umami-event="download-click">Go to the downloads<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
   </div>
 </section>
 
@@ -178,12 +179,12 @@
       <li class="point"><h3><span class="point-num">3</span>Write the image</h3>
         <p>Write the image to a USB stick with <a class="text-link" href="https://etcher.balena.io/">balenaEtcher</a>,
         which reads the <code>.bz2</code> file directly. The <a class="text-link"
-        href="https://docs.boundgate.org/latest/getting-started/install/">installation guide</a> covers checking the
+        href="https://docs.boundgate.org/latest/getting-started/install/" data-umami-event="docs-click">installation guide</a> covers checking the
         download, other tools, the command line and virtual machines.</p></li>
       <li class="point"><h3><span class="point-num">4</span>Boot and install</h3>
         <p>Boot the firewall from the USB stick, log in as <code>installer</code> with password <code>boundgate</code>
         and follow the installer. The <a class="text-link"
-        href="https://docs.boundgate.org/latest/getting-started/install/#step-6-install-to-disk">installation guide</a>
+        href="https://docs.boundgate.org/latest/getting-started/install/#step-6-install-to-disk" data-umami-event="docs-click">installation guide</a>
         explains each step.</p></li>
     </ol>
   </div>
@@ -228,20 +229,20 @@
       <p class="section-lead">The documentation guides cover each area with examples.</p>
     </header>
     <dl class="feature-list">
-      <div><dt><a href="https://docs.boundgate.org/latest/guides/interfaces-zones/">Interfaces &amp; Zones</a></dt><dd>Name the networks and group
+      <div><dt><a href="https://docs.boundgate.org/latest/guides/interfaces-zones/" data-umami-event="docs-click">Interfaces &amp; Zones</a></dt><dd>Name the networks and group
         interfaces into zones.</dd></div>
-      <div><dt><a href="https://docs.boundgate.org/latest/guides/firewall-policy/">Firewall Policy</a></dt><dd>Allow traffic between interfaces, with
+      <div><dt><a href="https://docs.boundgate.org/latest/guides/firewall-policy/" data-umami-event="docs-click">Firewall Policy</a></dt><dd>Allow traffic between interfaces, with
         security profiles and logging in the same policy.</dd></div>
-      <div><dt><a href="https://docs.boundgate.org/latest/guides/central-snat/">Central SNAT</a></dt><dd>Control the source address translation of
+      <div><dt><a href="https://docs.boundgate.org/latest/guides/central-snat/" data-umami-event="docs-click">Central SNAT</a></dt><dd>Control the source address translation of
         outgoing traffic.</dd></div>
-      <div><dt><a href="https://docs.boundgate.org/latest/guides/security-profiles/">Security Profiles</a></dt><dd>Web and DNS filtering, application
+      <div><dt><a href="https://docs.boundgate.org/latest/guides/security-profiles/" data-umami-event="docs-click">Security Profiles</a></dt><dd>Web and DNS filtering, application
         control, antivirus and intrusion prevention.</dd></div>
-      <div><dt><a href="https://docs.boundgate.org/latest/guides/sd-wan/">SD-WAN</a></dt><dd>Combine internet links and steer traffic by link
+      <div><dt><a href="https://docs.boundgate.org/latest/guides/sd-wan/" data-umami-event="docs-click">SD-WAN</a></dt><dd>Combine internet links and steer traffic by link
         quality.</dd></div>
-      <div><dt><a href="https://docs.boundgate.org/latest/guides/vpn/ipsec/">IPsec</a> and <a href="https://docs.boundgate.org/latest/guides/vpn/wireguard/">WireGuard</a></dt>
+      <div><dt><a href="https://docs.boundgate.org/latest/guides/vpn/ipsec/" data-umami-event="docs-click">IPsec</a> and <a href="https://docs.boundgate.org/latest/guides/vpn/wireguard/" data-umami-event="docs-click">WireGuard</a></dt>
         <dd>Connect sites and remote users.</dd></div>
-      <div><dt><a href="https://docs.boundgate.org/latest/guides/system/firmware-updates/">Firmware updates</a> and
-        <a href="https://docs.boundgate.org/latest/guides/system/backup-restore/">backup</a></dt><dd>Keep the firewall current and its configuration
+      <div><dt><a href="https://docs.boundgate.org/latest/guides/system/firmware-updates/" data-umami-event="docs-click">Firmware updates</a> and
+        <a href="https://docs.boundgate.org/latest/guides/system/backup-restore/" data-umami-event="docs-click">backup</a></dt><dd>Keep the firewall current and its configuration
         safe.</dd></div>
     </dl>
   </div>
@@ -261,7 +262,7 @@
         <li><a href="/features/">Features</a></li>
         <li><a href="/get-started/">Get started</a></li>
         <li><a href="/hardware/">Hardware requirements</a></li>
-        <li><a href="/download/">Download</a></li>
+        <li><a href="/download/" data-umami-event="download-click">Download</a></li>
         <li><a href="/#policies">Firewall policies</a></li>
         <li><a href="/#security">Security profiles</a></li>
         <li><a href="/#networking">SD-WAN &amp; VPN</a></li>
@@ -272,23 +273,24 @@
     <nav class="footer-col" aria-label="Resources">
       <h2>Resources</h2>
       <ul>
-        <li><a href="https://docs.boundgate.org/">Documentation</a></li>
-        <li><a href="https://docs.boundgate.org/latest/release-notes/">Release notes</a></li>
-        <li><a href="https://pkg.boundgate.org/">Package repository</a></li>
+        <li><a href="https://docs.boundgate.org/" data-umami-event="docs-click">Documentation</a></li>
+        <li><a href="https://docs.boundgate.org/latest/release-notes/" data-umami-event="docs-click">Release notes</a></li>
+        <li><a href="https://pkg.boundgate.org/" data-umami-event="packages-click">Package repository</a></li>
         <li><a href="/announcements.xml">Announcements (RSS)</a></li>
       </ul>
     </nav>
     <nav class="footer-col" aria-label="Project">
       <h2>Project</h2>
       <ul>
-        <li><a href="https://github.com/boundgate">GitHub</a></li>
-        <li><a href="https://github.com/boundgate/core/security/policy">Security policy</a></li>
-        <li><a href="https://github.com/boundgate/core/issues">Report a problem</a></li>
+        <li><a href="https://github.com/boundgate" data-umami-event="github-click">GitHub</a></li>
+        <li><a href="https://github.com/boundgate/core/security/policy" data-umami-event="github-click">Security policy</a></li>
+        <li><a href="https://github.com/boundgate/core/issues" data-umami-event="github-click">Report a problem</a></li>
+        <li><a href="/privacy/">Privacy</a></li>
       </ul>
     </nav>
   </div>
   <div class="wrap footer-bottom">
-    <p>Boundgate is released under the <a href="https://github.com/boundgate/core/blob/HEAD/LICENSE">BSD 2-Clause licence</a>.</p>
+    <p>Boundgate is released under the <a href="https://github.com/boundgate/core/blob/HEAD/LICENSE" data-umami-event="github-click">BSD 2-Clause licence</a>.</p>
     <p>&copy; 2026 Boundgate contributors</p>
   </div>
 </footer>

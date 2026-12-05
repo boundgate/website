@@ -13,6 +13,7 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="stylesheet" href="/assets/brand-tokens.css?v=58637f0749">
 <link rel="stylesheet" href="/assets/css/site.css?v=58637f0749">
+<script defer src="https://cloud.umami.is/script.js" data-website-id="aea9f0e9-55da-4c23-a4ff-88703d5316cd" data-domains="boundgate.org,docs.boundgate.org,pkg.boundgate.org" data-exclude-search="true" data-do-not-track="true"></script>
 </head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
@@ -68,7 +69,7 @@
       <p>The page you asked for does not exist on boundgate.org. Product documentation is on docs.boundgate.org.</p>
       <div class="cta-row">
         <a class="btn btn-primary btn-lg" href="/">Go to the home page</a>
-        <a class="btn btn-default btn-lg" href="https://docs.boundgate.org/">Read the documentation</a>
+        <a class="btn btn-default btn-lg" href="https://docs.boundgate.org/" data-umami-event="docs-click">Read the documentation</a>
       </div>
     </div>
   </div>
@@ -85,7 +86,7 @@
         <li><a href="/features/">Features</a></li>
         <li><a href="/get-started/">Get started</a></li>
         <li><a href="/hardware/">Hardware requirements</a></li>
-        <li><a href="/download/">Download</a></li>
+        <li><a href="/download/" data-umami-event="download-click">Download</a></li>
         <li><a href="/#policies">Firewall policies</a></li>
         <li><a href="/#security">Security profiles</a></li>
         <li><a href="/#networking">SD-WAN &amp; VPN</a></li>
@@ -96,23 +97,24 @@
     <nav class="footer-col" aria-label="Resources">
       <h2>Resources</h2>
       <ul>
-        <li><a href="https://docs.boundgate.org/">Documentation</a></li>
-        <li><a href="https://docs.boundgate.org/latest/release-notes/">Release notes</a></li>
-        <li><a href="https://pkg.boundgate.org/">Package repository</a></li>
+        <li><a href="https://docs.boundgate.org/" data-umami-event="docs-click">Documentation</a></li>
+        <li><a href="https://docs.boundgate.org/latest/release-notes/" data-umami-event="docs-click">Release notes</a></li>
+        <li><a href="https://pkg.boundgate.org/" data-umami-event="packages-click">Package repository</a></li>
         <li><a href="/announcements.xml">Announcements (RSS)</a></li>
       </ul>
     </nav>
     <nav class="footer-col" aria-label="Project">
       <h2>Project</h2>
       <ul>
-        <li><a href="https://github.com/boundgate">GitHub</a></li>
-        <li><a href="https://github.com/boundgate/core/security/policy">Security policy</a></li>
-        <li><a href="https://github.com/boundgate/core/issues">Report a problem</a></li>
+        <li><a href="https://github.com/boundgate" data-umami-event="github-click">GitHub</a></li>
+        <li><a href="https://github.com/boundgate/core/security/policy" data-umami-event="github-click">Security policy</a></li>
+        <li><a href="https://github.com/boundgate/core/issues" data-umami-event="github-click">Report a problem</a></li>
+        <li><a href="/privacy/">Privacy</a></li>
       </ul>
     </nav>
   </div>
   <div class="wrap footer-bottom">
-    <p>Boundgate is released under the <a href="https://github.com/boundgate/core/blob/HEAD/LICENSE">BSD 2-Clause licence</a>.</p>
+    <p>Boundgate is released under the <a href="https://github.com/boundgate/core/blob/HEAD/LICENSE" data-umami-event="github-click">BSD 2-Clause licence</a>.</p>
     <p>&copy; 2026 Boundgate contributors</p>
   </div>
 </footer>

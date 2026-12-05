@@ -2,7 +2,7 @@ name: Downloads
 
 # Keeps the download page current: reads the newest boundgate/core release with installer images (public
 # releases API, this repository's own token), writes downloads.json and the generated pages, and commits them
-# when they changed. GitHub Pages serves the committed files; the browser makes no third-party requests.
+# when they changed. GitHub Pages serves the committed files; the browser makes no requests to the GitHub API.
 
 on:
   schedule:
@@ -42,7 +42,7 @@ jobs:
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A downloads.json index.html 404.html features download get-started hardware
+          git add -A downloads.json index.html 404.html features download get-started hardware privacy
           git commit -m "Download page: $(jq -r '.release.version // "no release with images"' downloads.json)"
           git push origin HEAD:main
           # a push with the workflow token does not start the Pages build by itself

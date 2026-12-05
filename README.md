@@ -5,7 +5,7 @@ The committed files are served as they are; there is no build step on GitHub.
 
 | Path | Content |
 |---|---|
-| `index.html`, `404.html`, `features/`, `get-started/`, `hardware/`, `download/` | Generated pages (do not edit; edit `src/` and rebuild) |
+| `index.html`, `404.html`, `features/`, `get-started/`, `hardware/`, `download/`, `privacy/` | Generated pages (do not edit; edit `src/` and rebuild) |
 | `src/` | Page sources and partials (header, icon sprite, footer) |
 | `assets/brand-tokens.css` | Shared brand tokens (see below) |
 | `assets/css/site.css`, `assets/js/site.js` | Site styles and the small navigation script |

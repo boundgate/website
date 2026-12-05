@@ -9,6 +9,7 @@ usage:
 Placeholders in src/*.html:
   {{icons}}  {{footer}}  {{jsonld}} (WebSite and Organization structured data)  {{v}} (cache-busting hash of the CSS and JS)
   {{header:<page>}} (site header; {{current:<page>}} in it marks the link of that page)
+  {{faq}}  {{faq_jsonld}}  FAQ section and its FAQPage structured data, from src/partials/faq.json
   {{hero_cta}}  hero buttons (Download first when downloads.json lists a release with images)
   {{downloads}}  the download page body, from downloads.json (written by tools/downloads.py)
   {{frame:<name>|<alt text>|<eager|lazy>|<path shown in the address bar>}}  a screenshot in a browser frame
@@ -184,6 +185,29 @@ sha256sum -c --ignore-missing SHA256SUMS</code></pre>
                  "sums": esc(rel["sums"]), "sig": esc(rel["signature"])}
 
 
+def faq_parts():
+    """{{faq}} (the visible FAQ section) and {{faq_jsonld}} (FAQPage structured data with the same text),
+    both from src/partials/faq.json"""
+    items = json.load(open(os.path.join(ROOT, "src", "partials", "faq.json")))
+    rows = "\n".join('      <div><dt>%s</dt><dd>%s</dd></div>' % (esc(i["q"]), i["a"]) for i in items)
+    section = """<!-- ================================================================ FAQ -->
+<section class="section section-content" id="faq" aria-labelledby="faq-title">
+  <div class="wrap">
+    <header class="section-head">
+      <p class="section-bar">FAQ</p>
+      <h2 id="faq-title">Frequently asked questions</h2>
+    </header>
+    <dl class="feature-list faq">
+%s
+    </dl>
+  </div>
+</section>""" % rows
+    data = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
+        {"@type": "Question", "name": i["q"], "acceptedAnswer": {"@type": "Answer", "text": i["a"]}} for i in items]}
+    ld = '<script type="application/ld+json">\n%s\n</script>' % json.dumps(data, indent=1, ensure_ascii=False).replace("</", "<\\/")
+    return section, ld
+
+
 def html():
     meta = json.load(open(os.path.join(SHOTS, "shots.json")))
     h = hashlib.sha256()
@@ -203,6 +227,8 @@ def html():
         s = re.sub(r"\{\{header:([a-z0-9-]+)\}\}", lambda m: re.sub(
             r"\{\{current:([a-z0-9-]+)\}\}", lambda c: ' class="is-active" aria-current="page"'
             if c.group(1) == m.group(1) else "", header), s)
+        faq, faq_ld = faq_parts()
+        s = s.replace("{{faq}}", faq).replace("{{faq_jsonld}}", faq_ld)
         s = s.replace("{{hero_cta}}", hero_cta(rel)).replace("{{downloads}}", downloads_body(rel))
         s = re.sub(r"\{\{frame:([^|]+)\|([^|]+)\|([^|]+)\|([^}]+)\}\}",
                    lambda m: frame(meta, m.group(1), m.group(2), m.group(3), m.group(4)), s)

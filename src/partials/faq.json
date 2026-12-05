@@ -1,0 +1,22 @@
+[
+ {
+  "q": "What is an NGFW?",
+  "a": "An NGFW (next-generation firewall) combines a stateful firewall with inspection of the traffic it allows: intrusion prevention, application control, web and DNS filtering, antivirus and SSL inspection, together with VPN and user identity. In Boundgate each firewall policy states which of these inspections apply to its traffic."
+ },
+ {
+  "q": "Is Boundgate free?",
+  "a": "Yes. Boundgate costs nothing to download and use, and every installation includes every feature, without licences, subscriptions or feature tiers."
+ },
+ {
+  "q": "Is Boundgate open source?",
+  "a": "Yes. Boundgate is released under the BSD 2-Clause licence, and its complete source is public on GitHub. Third-party packages keep their own licences."
+ },
+ {
+  "q": "What is Boundgate based on?",
+  "a": "Boundgate is based on OPNsense, which in turn is based on FreeBSD, and follows the stable releases of that platform."
+ },
+ {
+  "q": "What hardware do I need?",
+  "a": "A 64-bit x86 (amd64) system or virtual machine with at least two network interfaces. 4 GB of memory is recommended for routing and firewalling, 8 GB or more with intrusion prevention, antivirus or the web proxy. See the <a href=\"/hardware/\">hardware requirements</a> for details."
+ }
+]

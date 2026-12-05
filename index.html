@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Boundgate: free and open source next-generation firewall</title>
-<meta name="description" content="Boundgate is a free and open source next-generation firewall: ordered policies between interfaces with security profiles, SD-WAN, VPN, user identity, a WiFi controller and logs, without licences, subscriptions or feature tiers.">
+<title>Boundgate: free open-source NGFW (next-generation firewall)</title>
+<meta name="description" content="Boundgate is a free open-source NGFW: ordered policies between interfaces with security profiles, SD-WAN, VPN, user identity, a WiFi controller and logs, without licences, subscriptions or feature tiers.">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#1F2A33">
 <link rel="canonical" href="https://boundgate.org/">
@@ -16,15 +16,15 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Boundgate">
 <meta property="og:url" content="https://boundgate.org/">
-<meta property="og:title" content="Boundgate: free and open source next-generation firewall">
-<meta property="og:description" content="Next-generation firewall capabilities, free and open source: policies, security profiles, SD-WAN, VPN, user identity and a WiFi controller, without licences, subscriptions or feature tiers.">
+<meta property="og:title" content="Boundgate: free open-source NGFW (next-generation firewall)">
+<meta property="og:description" content="A free open-source NGFW: policies, security profiles, SD-WAN, VPN, user identity and a WiFi controller, without licences, subscriptions or feature tiers.">
 <meta property="og:image" content="https://boundgate.org/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Boundgate logo above the firewall policy list">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Boundgate: free and open source next-generation firewall">
-<meta name="twitter:description" content="Next-generation firewall capabilities, free and open source: policies, security profiles, SD-WAN, VPN, user identity and a WiFi controller, without licences, subscriptions or feature tiers.">
+<meta name="twitter:title" content="Boundgate: free open-source NGFW (next-generation firewall)">
+<meta name="twitter:description" content="A free open-source NGFW: policies, security profiles, SD-WAN, VPN, user identity and a WiFi controller, without licences, subscriptions or feature tiers.">
 <meta name="twitter:image" content="https://boundgate.org/og-image.png">
 <meta name="twitter:image:alt" content="Boundgate logo above the firewall policy list">
 <script type="application/ld+json">
@@ -54,7 +54,8 @@
   "@context": "https://schema.org",
   "@type": "SoftwareApplication",
   "name": "Boundgate",
-  "description": "Free and open source next-generation firewall: ordered policies between interfaces with security profiles, SD-WAN, VPN, user identity and a WiFi controller.",
+  "alternateName": "Boundgate NGFW",
+  "description": "Free open-source NGFW (next-generation firewall): ordered policies between interfaces with security profiles, SD-WAN, VPN, user identity and a WiFi controller.",
   "applicationCategory": "SecurityApplication",
   "operatingSystem": "FreeBSD",
   "url": "https://boundgate.org/",
@@ -62,6 +63,54 @@
   "license": "https://github.com/boundgate/core/blob/HEAD/LICENSE",
   "publisher": {"@id": "https://boundgate.org/#organization"},
   "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "What is an NGFW?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "An NGFW (next-generation firewall) combines a stateful firewall with inspection of the traffic it allows: intrusion prevention, application control, web and DNS filtering, antivirus and SSL inspection, together with VPN and user identity. In Boundgate each firewall policy states which of these inspections apply to its traffic."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Is Boundgate free?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Yes. Boundgate costs nothing to download and use, and every installation includes every feature, without licences, subscriptions or feature tiers."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Is Boundgate open source?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Yes. Boundgate is released under the BSD 2-Clause licence, and its complete source is public on GitHub. Third-party packages keep their own licences."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What is Boundgate based on?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Boundgate is based on OPNsense, which in turn is based on FreeBSD, and follows the stable releases of that platform."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What hardware do I need?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "A 64-bit x86 (amd64) system or virtual machine with at least two network interfaces. 4 GB of memory is recommended for routing and firewalling, 8 GB or more with intrusion prevention, antivirus or the web proxy. See the <a href=\"/hardware/\">hardware requirements<\/a> for details."
+   }
+  }
+ ]
 }
 </script>
 <link rel="stylesheet" href="/assets/brand-tokens.css?v=58637f0749">
@@ -138,7 +187,7 @@
 <!-- ================================================================ Hero -->
 <section class="hero" aria-labelledby="hero-title">
   <div class="wrap hero-copy">
-    <p class="eyebrow eyebrow-dark">Free and open source next-generation firewall</p>
+    <p class="eyebrow eyebrow-dark">Free open-source NGFW (next-generation firewall)</p>
     <h1 id="hero-title">One policy for every traffic&nbsp;flow</h1>
     <p class="lead">Boundgate is a firewall built around ordered policies between interfaces. Each policy states
       where traffic arrives and leaves, what it may reach, how it is inspected and what is logged, without
@@ -647,6 +696,23 @@
     </ul>
     <p class="fine-print">OPNsense<sup>&reg;</sup> is a registered trademark of Deciso B.V.; Boundgate is an
       independent project. FreeBSD<sup>&reg;</sup> is a registered trademark of The FreeBSD Foundation.</p>
+  </div>
+</section>
+
+<!-- ================================================================ FAQ -->
+<section class="section section-content" id="faq" aria-labelledby="faq-title">
+  <div class="wrap">
+    <header class="section-head">
+      <p class="section-bar">FAQ</p>
+      <h2 id="faq-title">Frequently asked questions</h2>
+    </header>
+    <dl class="feature-list faq">
+      <div><dt>What is an NGFW?</dt><dd>An NGFW (next-generation firewall) combines a stateful firewall with inspection of the traffic it allows: intrusion prevention, application control, web and DNS filtering, antivirus and SSL inspection, together with VPN and user identity. In Boundgate each firewall policy states which of these inspections apply to its traffic.</dd></div>
+      <div><dt>Is Boundgate free?</dt><dd>Yes. Boundgate costs nothing to download and use, and every installation includes every feature, without licences, subscriptions or feature tiers.</dd></div>
+      <div><dt>Is Boundgate open source?</dt><dd>Yes. Boundgate is released under the BSD 2-Clause licence, and its complete source is public on GitHub. Third-party packages keep their own licences.</dd></div>
+      <div><dt>What is Boundgate based on?</dt><dd>Boundgate is based on OPNsense, which in turn is based on FreeBSD, and follows the stable releases of that platform.</dd></div>
+      <div><dt>What hardware do I need?</dt><dd>A 64-bit x86 (amd64) system or virtual machine with at least two network interfaces. 4 GB of memory is recommended for routing and firewalling, 8 GB or more with intrusion prevention, antivirus or the web proxy. See the <a href="/hardware/">hardware requirements</a> for details.</dd></div>
+    </dl>
   </div>
 </section>
 

@@ -152,9 +152,9 @@ def downloads_body(rel):
     return """<section class="section section-content" id="images" aria-labelledby="images-title">
   <div class="wrap">
     <header class="section-head">
-      <p class="section-bar">Release %(v)s</p>
+      <p class="section-bar">Mature release %(v)sM</p>
       <h2 id="images-title">Installation images</h2>
-      <p class="section-lead">Boundgate %(v)s for 64-bit x86 (amd64), published %(date)s.
+      <p class="section-lead">Boundgate %(v)sM (Mature) for 64-bit x86 (amd64), published %(date)s.
         <a class="text-link" href="%(notes)s">Release notes<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></p>
     </header>
     <div class="dl-table-wrap">
@@ -167,6 +167,9 @@ def downloads_body(rel):
     </div>
     <p class="note">The <code>.bz2</code> images are compressed: decompress them before use (<code>bunzip2</code>, or 7-Zip
       on Windows).</p>
+    <p class="note">This page lists the Mature release. Every build is published first as a Feature build:
+      <a class="text-link" href="https://github.com/boundgate/core/releases" data-umami-event="github-click">Feature
+      builds</a>.</p>
   </div>
 </section>
 
@@ -209,8 +212,8 @@ sha256sum -c --ignore-missing SHA256SUMS</code></pre>
         password <code>boundgate</code> and change the password.</p></li>
     </ol>
     <p class="note">Default login: <code>root</code> / <code>boundgate</code> (console, SSH and web interface).
-      Firewalls already running Boundgate update from System &gt; Firmware; the images are for new
-      installations.</p>
+      Firewalls already running Boundgate update from System &gt; Firmware (to Mature releases, unless the
+      Feature channel is selected there); the images are for new installations.</p>
   </div>
 </section>""" % {"v": v, "date": esc(rel["date"]), "notes": esc(rel["notes"]), "rows": "\n      ".join(rows),
                  "sums": esc(rel["sums"]), "sig": esc(rel["signature"])}

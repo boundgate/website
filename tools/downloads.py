@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
-"""Write downloads.json: the newest Boundgate release with installer images (GitHub Releases of boundgate/core).
+"""Write downloads.json: the Mature release of Boundgate with installer images (GitHub Releases of boundgate/core).
 
 usage: tools/downloads.py [OUT]     (default: downloads.json in the repository root)
 
 Reads the public releases API (GITHUB_TOKEN is used when set, for the rate limit) and the release's
 SHA256SUMS, so the site carries the checksums itself and the browser makes no third-party requests.
-A release counts when it is a full release (not a draft or pre-release) published by the boundgate account
+A release counts when it is a Mature release (a full release; Feature builds are pre-releases and not listed
+here) published by the boundgate account
 or the release workflow, and has every image, SHA256SUMS and SHA256SUMS.sig. Exit 0 also when nothing changed.
 """
 import json
@@ -47,7 +48,8 @@ def get(url, raw=False):
 def main():
     out = sys.argv[1] if len(sys.argv) > 1 else os.path.join(ROOT, "downloads.json")
     result = {"release": None}
-    for rel in sorted(get(API), key=lambda r: r.get("published_at") or "", reverse=True):
+    # newest version first (a build promoted to the Mature release keeps its version and publication date)
+    for rel in sorted(get(API), key=lambda r: r.get("tag_name") or "", reverse=True):
         if rel.get("draft") or rel.get("prerelease"):
             continue
         if not re.fullmatch(r"v\d{4}\.\d{2}\.\d{6}", rel.get("tag_name", "")):

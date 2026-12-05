@@ -2,14 +2,22 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://boundgate.org/</loc>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-12-05</lastmod>
   </url>
   <url>
     <loc>https://boundgate.org/features/</loc>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-12-05</lastmod>
+  </url>
+  <url>
+    <loc>https://boundgate.org/get-started/</loc>
+    <lastmod>2026-12-05</lastmod>
+  </url>
+  <url>
+    <loc>https://boundgate.org/hardware/</loc>
+    <lastmod>2026-12-05</lastmod>
   </url>
   <url>
     <loc>https://boundgate.org/download/</loc>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-12-05</lastmod>
   </url>
 </urlset>

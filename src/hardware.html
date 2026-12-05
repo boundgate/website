@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hardware requirements for Boundgate</title>
+<meta name="description" content="Boundgate hardware requirements: 64-bit x86 processor, memory, storage and network interfaces, recommended sizes for routing, inspection and VPN, and virtual machine support.">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#1F2A33">
+<link rel="canonical" href="https://boundgate.org/hardware/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.png" type="image/png" sizes="64x64">
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48 64x64">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="alternate" type="application/rss+xml" title="Boundgate announcements" href="/announcements.xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Boundgate">
+<meta property="og:url" content="https://boundgate.org/hardware/">
+<meta property="og:title" content="Boundgate hardware requirements">
+<meta property="og:description" content="Processor, memory, storage and network recommendations for the free and open source next-generation firewall, on hardware and virtual machines.">
+<meta property="og:image" content="https://boundgate.org/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Boundgate logo above the firewall policy list">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Boundgate hardware requirements">
+<meta name="twitter:description" content="Processor, memory, storage and network recommendations for the free and open source next-generation firewall, on hardware and virtual machines.">
+<meta name="twitter:image" content="https://boundgate.org/og-image.png">
+<meta name="twitter:image:alt" content="Boundgate logo above the firewall policy list">
+{{jsonld}}
+<link rel="stylesheet" href="/assets/brand-tokens.css?v={{v}}">
+<link rel="stylesheet" href="/assets/css/site.css?v={{v}}">
+<script src="/assets/js/site.js?v={{v}}" defer></script>
+</head>
+<body>
+{{icons}}
+<a class="skip-link" href="#main">Skip to content</a>
+
+{{header:hardware}}
+
+<main id="main">
+
+<!-- ================================================================ Intro -->
+<section class="page-hero" aria-labelledby="page-title">
+  <div class="wrap page-hero-copy">
+    <p class="eyebrow eyebrow-dark">Hardware</p>
+    <h1 id="page-title">Hardware requirements</h1>
+    <p class="lead">Boundgate runs on 64-bit x86 (amd64) hardware and on virtual machines. The figures below are
+      recommendations; the right size depends on the traffic and the inspection it receives.</p>
+  </div>
+</section>
+
+<section class="section section-content" id="sizing" aria-labelledby="sizing-title">
+  <div class="wrap">
+    <header class="section-head">
+      <p class="section-bar">Sizing</p>
+      <h2 id="sizing-title">Recommended resources by use</h2>
+      <p class="section-lead">Inspection by the security profiles needs more memory and processor time than routing
+        and filtering alone. Size for the features you plan to enable.</p>
+    </header>
+    <div class="dl-table-wrap">
+    <table class="dl-table">
+      <thead><tr><th scope="col">Use</th><th scope="col">Processor</th><th scope="col">Memory</th><th scope="col">Storage</th></tr></thead>
+      <tbody>
+      <tr><th scope="row">Routing and firewall<span class="dl-file">policies, NAT, SD-WAN, a few VPN tunnels</span></th>
+        <td>2 cores, 1.5 GHz or faster</td><td>4 GB</td><td>40 GB SSD</td></tr>
+      <tr><th scope="row">With inspection<span class="dl-file">intrusion prevention, antivirus, web proxy, SSL inspection</span></th>
+        <td>4 cores or more</td><td>8 GB; 16 GB when intrusion prevention, antivirus and the web proxy run together</td>
+        <td>120 GB SSD</td></tr>
+      <tr><th scope="row">Many VPN users<span class="dl-file">remote access for many concurrent users</span></th>
+        <td>4 cores or more with AES-NI</td><td>8 GB</td><td>40 GB SSD</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <p class="note">For a test installation without inspection, 2 cores, 2 GB of memory and a 20 GB disk are the minimum.
+      Logs, reports, signatures and the proxy cache are kept on the system disk; plan more storage for longer log
+      retention.</p>
+  </div>
+</section>
+
+<section class="section" id="components" aria-labelledby="components-title">
+  <div class="wrap">
+    <header class="section-head">
+      <p class="section-bar">Components</p>
+      <h2 id="components-title">Processor, memory, storage and network</h2>
+    </header>
+    <dl class="feature-list">
+      <div><dt>Processor</dt><dd>64-bit x86 (amd64). 32-bit and ARM systems are not supported. AES-NI accelerates IPsec,
+        WireGuard and OpenVPN, and clock speed per core matters for the throughput of a single connection.</dd></div>
+      <div><dt>Memory</dt><dd>The intrusion prevention engine and the antivirus signatures are held in memory, so these
+        features set the memory size. The ZFS file system also benefits from additional memory.</dd></div>
+      <div><dt>Storage</dt><dd>An SSD is recommended; logging and the proxy cache write continuously. The nano image runs
+        from a USB stick or SD/CF card for small installations without local logs.</dd></div>
+      <div><dt>Network interfaces</dt><dd>At least two: one for the internet (WAN) and one for the internal network
+        (LAN). Further ports, or VLANs on one port, add zones such as a DMZ or a guest network. Use network adapters
+        supported by FreeBSD; server-class adapters with multiple queues spread the load over the processor
+        cores.</dd></div>
+      <div><dt>Console</dt><dd>VGA or a serial console (115200 baud) for installation; the serial installer suits
+        appliances without a video output.</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="section section-content" id="virtualisation" aria-labelledby="virt-title">
+  <div class="wrap">
+    <header class="section-head">
+      <p class="section-bar">Virtualisation</p>
+      <h2 id="virt-title">Virtual machines</h2>
+      <p class="section-lead">Boundgate runs as a virtual machine with UEFI or BIOS firmware.</p>
+    </header>
+    <dl class="feature-list">
+      <div><dt>KVM-based hypervisors</dt><dd>Such as Proxmox VE or QEMU/KVM with libvirt: use the preinstalled qcow2
+        disk or the ISO installer, with VirtIO network adapters and disks.</dd></div>
+      <div><dt>Other hypervisors</dt><dd>Such as VMware ESXi, Microsoft Hyper-V (generation 2) or Xen-based
+        platforms: install from the ISO image, with the paravirtual network adapter of the hypervisor
+        (for example vmxnet3 or the Hyper-V network adapter).</dd></div>
+      <div><dt>Resources</dt><dd>Give the virtual machine the same processor and memory as listed for physical
+        hardware above, and pass AES-NI through to the guest for VPN throughput.</dd></div>
+    </dl>
+    <a class="text-link" href="/get-started/">Install Boundgate<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+  </div>
+</section>
+
+</main>
+
+{{footer}}
+</body>
+</html>

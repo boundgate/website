@@ -10,6 +10,7 @@
 <link rel="canonical" href="https://boundgate.org/">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon.png" type="image/png" sizes="64x64">
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48 64x64">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="alternate" type="application/rss+xml" title="Boundgate announcements" href="/announcements.xml">
 <meta property="og:type" content="website">
@@ -26,6 +27,22 @@
 <meta name="twitter:description" content="Next-generation firewall capabilities, free and open source: policies, security profiles, SD-WAN, VPN, user identity and a WiFi controller, without licences, subscriptions or feature tiers.">
 <meta name="twitter:image" content="https://boundgate.org/og-image.png">
 <meta name="twitter:image:alt" content="Boundgate logo above the firewall policy list">
+{{jsonld}}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Boundgate",
+  "description": "Free and open source next-generation firewall: ordered policies between interfaces with security profiles, SD-WAN, VPN, user identity and a WiFi controller.",
+  "applicationCategory": "SecurityApplication",
+  "operatingSystem": "FreeBSD",
+  "url": "https://boundgate.org/",
+  "downloadUrl": "https://boundgate.org/download/",
+  "license": "https://github.com/boundgate/core/blob/HEAD/LICENSE",
+  "publisher": {"@id": "https://boundgate.org/#organization"},
+  "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}
+}
+</script>
 <link rel="stylesheet" href="/assets/brand-tokens.css?v={{v}}">
 <link rel="stylesheet" href="/assets/css/site.css?v={{v}}">
 <script src="/assets/js/site.js?v={{v}}" defer></script>
@@ -554,14 +571,14 @@
 <section class="section cta-band" aria-labelledby="cta-title">
   <div class="wrap cta-inner">
     <div>
-      <h2 id="cta-title">Start with the documentation</h2>
-      <p>Guides for policies, NAT, security profiles, SD-WAN, VPN and users, with examples for each.</p>
+      <h2 id="cta-title">Get started with Boundgate</h2>
+      <p>Check the <a href="/hardware/">hardware requirements</a>, download an image and follow the steps from
+        installation to the first policy. The documentation covers every feature, with examples.</p>
     </div>
     <div class="cta-row">
-      <a class="btn btn-primary btn-lg" href="https://docs.boundgate.org/">Read the documentation
+      <a class="btn btn-primary btn-lg" href="/get-started/">Get started
         <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-      <a class="btn btn-default btn-lg" href="https://github.com/boundgate/core">
-        <svg class="icon" aria-hidden="true"><use href="#i-github"/></svg>View source on GitHub</a>
+      <a class="btn btn-default btn-lg" href="https://docs.boundgate.org/">Read the documentation</a>
     </div>
   </div>
 </section>

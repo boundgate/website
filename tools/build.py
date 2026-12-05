@@ -4,10 +4,11 @@
 usage:
   tools/build.py images SRC_DIR     convert SRC_DIR/<name>.png screenshots into assets/img/shots/<name>-<w>.{avif,webp}
                                     and assets/img/shots/<name>.png (needs Pillow, avifenc and cwebp)
-  tools/build.py html               assemble index.html, 404.html and features/index.html from src/ (standard library only)
+  tools/build.py html               assemble the pages from src/ (see html() for the list) (standard library only)
 
 Placeholders in src/*.html:
-  {{icons}}  {{footer}}  {{v}} (cache-busting hash of the CSS and JS)  {{header:<page>}} (site header)
+  {{icons}}  {{footer}}  {{jsonld}} (WebSite and Organization structured data)  {{v}} (cache-busting hash of the CSS and JS)
+  {{header:<page>}} (site header; {{current:<page>}} in it marks the link of that page)
   {{hero_cta}}  hero buttons (Download first when downloads.json lists a release with images)
   {{downloads}}  the download page body, from downloads.json (written by tools/downloads.py)
   {{frame:<name>|<alt text>|<eager|lazy>|<path shown in the address bar>}}  a screenshot in a browser frame
@@ -190,18 +191,18 @@ def html():
         h.update(open(os.path.join(ROOT, p), "rb").read())
     v = h.hexdigest()[:10]
     parts = {k: open(os.path.join(ROOT, "src", "partials", f)).read().strip()
-             for k, f in (("icons", "icons.svg"), ("footer", "footer.html"))}
+             for k, f in (("icons", "icons.svg"), ("footer", "footer.html"), ("jsonld", "jsonld.html"))}
     header = open(os.path.join(ROOT, "src", "partials", "header.html")).read().strip()
     rel = load_release()
     pages = (("index.html", "index.html"), ("404.html", "404.html"), ("features.html", "features/index.html"),
-             ("download.html", "download/index.html"))
+             ("download.html", "download/index.html"), ("get-started.html", "get-started/index.html"),
+             ("hardware.html", "hardware/index.html"))
     for page, out in pages:
         s = open(os.path.join(ROOT, "src", page)).read()
-        # {{header:<page>}}: the site header; on the home page the section links stay in-page
-        s = re.sub(r"\{\{header:([a-z0-9]+)\}\}", lambda m: header.replace(
-            "{{base}}", "" if m.group(1) == "index" else "/").replace(
-            "{{features_current}}", ' class="is-active" aria-current="page"' if m.group(1) == "features" else "").replace(
-            "{{download_current}}", ' class="is-active" aria-current="page"' if m.group(1) == "download" else ""), s)
+        # {{header:<page>}}: the site header, with the link of the current page marked
+        s = re.sub(r"\{\{header:([a-z0-9-]+)\}\}", lambda m: re.sub(
+            r"\{\{current:([a-z0-9-]+)\}\}", lambda c: ' class="is-active" aria-current="page"'
+            if c.group(1) == m.group(1) else "", header), s)
         s = s.replace("{{hero_cta}}", hero_cta(rel)).replace("{{downloads}}", downloads_body(rel))
         s = re.sub(r"\{\{frame:([^|]+)\|([^|]+)\|([^|]+)\|([^}]+)\}\}",
                    lambda m: frame(meta, m.group(1), m.group(2), m.group(3), m.group(4)), s)

@@ -75,7 +75,7 @@
     </ul>
   </div>
   <div class="wrap hero-shot">
-    {{frame:hero|Boundgate web interface showing the Firewall Policy list grouped by interface pair, with policies from the Internal zone to the DMZ, from the SD-WAN zone to the DMZ, for guests and for the Branch-Office tunnel|eager|/ui/policy/policy}}
+    {{frame:hero|Boundgate Status dashboard: system information, SD-WAN members with latency, jitter and loss, the four ports with live traffic, charts of CPU, memory, sessions and WAN bandwidth over the last hour, IPsec tunnels, DHCP clients, disk usage, the security summary and the top sources, destinations and applications|eager|/}}
   </div>
 </section>
 
@@ -251,6 +251,10 @@
         <h3><span class="point-num">4</span>Deny by default</h3>
         <p>The Implicit Deny is always the last entry. Its logging is set separately for IPv4 and IPv6.</p>
       </div>
+    </div>
+
+    <div class="shot-wide shot-after">
+      {{frame:policy-list|Boundgate web interface showing the Firewall Policy list grouped by interface pair, with policies from the Internal zone to the DMZ, from the SD-WAN zone to the DMZ, for guests and for the Branch-Office tunnel|lazy|/ui/policy/policy}}
     </div>
 
     <div class="split">

@@ -1,67 +1,67 @@
 {
  "release": {
-  "date": "2026-12-06",
+  "date": "2026-12-10",
   "files": [
    {
     "kind": "dvd",
-    "name": "Boundgate-2026.12.060040-dvd-amd64.iso.bz2",
-    "sha256": "aafa1a57309fd5ddb71207a5420955e08ce377672841ce293c57f1579b101484",
-    "size": 625347751,
+    "name": "Boundgate-2026.12.100502-dvd-amd64.iso.bz2",
+    "sha256": "9a41c64a0d396564cdda981dc11cbd1530fdb1de950f9633b63bfd6812437f5c",
+    "size": 626423583,
     "title": "ISO installer",
-    "url": "https://github.com/boundgate/core/releases/download/v2026.12.060040/Boundgate-2026.12.060040-dvd-amd64.iso.bz2",
+    "url": "https://github.com/boundgate/core/releases/download/v2026.12.100502/Boundgate-2026.12.100502-dvd-amd64.iso.bz2",
     "use": "Installer and live system for DVD or virtual media (UEFI and BIOS), VGA and serial console (115200 baud)."
    },
    {
     "kind": "vga",
-    "name": "Boundgate-2026.12.060040-vga-amd64.img.bz2",
-    "sha256": "3d5b59b2584a921c2af1bcbd03530a6733e741d7bd991a03eb24c04087f4b284",
-    "size": 625691586,
+    "name": "Boundgate-2026.12.100502-vga-amd64.img.bz2",
+    "sha256": "a2e5ad1941cbb01c1a385e9cd88bc147d732bf6c37b22ca92481f1b37c53e9c0",
+    "size": 626954398,
     "title": "USB installer (VGA)",
-    "url": "https://github.com/boundgate/core/releases/download/v2026.12.060040/Boundgate-2026.12.060040-vga-amd64.img.bz2",
+    "url": "https://github.com/boundgate/core/releases/download/v2026.12.100502/Boundgate-2026.12.100502-vga-amd64.img.bz2",
     "use": "Installer and live system for a USB stick (UEFI and BIOS), VGA and serial console (115200 baud)."
    },
    {
     "kind": "serial",
-    "name": "Boundgate-2026.12.060040-serial-amd64.img.bz2",
-    "sha256": "efe3529bfa8a812e16e65da73216da9907fef84948d4f076da20d6e7cf684780",
-    "size": 625673321,
+    "name": "Boundgate-2026.12.100502-serial-amd64.img.bz2",
+    "sha256": "e8e899980276808e3349a9fa0b4415da618c6c0bebad50f83c21a324899a9609",
+    "size": 626960284,
     "title": "USB installer (serial)",
-    "url": "https://github.com/boundgate/core/releases/download/v2026.12.060040/Boundgate-2026.12.060040-serial-amd64.img.bz2",
+    "url": "https://github.com/boundgate/core/releases/download/v2026.12.100502/Boundgate-2026.12.100502-serial-amd64.img.bz2",
     "use": "Installer and live system for a USB stick (UEFI and BIOS), serial console at 115200 baud."
    },
    {
     "kind": "nano",
-    "name": "Boundgate-2026.12.060040-nano-amd64.img.bz2",
-    "sha256": "83aedc39c8175d6eb285d08181478cb634e3a2c3530a34446533c4d862893415",
-    "size": 622613399,
+    "name": "Boundgate-2026.12.100502-nano-amd64.img.bz2",
+    "sha256": "827feb2517ee7a5864b6ce20c3ff136fa0e0e5465b402a5e0f28c0bedb6edc6c",
+    "size": 623465906,
     "title": "Preinstalled (nano)",
-    "url": "https://github.com/boundgate/core/releases/download/v2026.12.060040/Boundgate-2026.12.060040-nano-amd64.img.bz2",
+    "url": "https://github.com/boundgate/core/releases/download/v2026.12.100502/Boundgate-2026.12.100502-nano-amd64.img.bz2",
     "use": "Ready-to-run system for a USB stick, SD/CF card or SSD; grows to the size of the medium on first boot. Serial console with VGA as second console."
    },
    {
     "kind": "vm",
-    "name": "Boundgate-2026.12.060040-vm-amd64.qcow2",
-    "sha256": "a79a14e0c2fe86ce0585c1fc5a9762319d28444488d141df92e1cf71579e3493",
-    "size": 836829184,
+    "name": "Boundgate-2026.12.100502-vm-amd64.qcow2",
+    "sha256": "b42a39f13637f085eb307a5e0d7ea4e1745c67591757ec4e8d10fc44cc4bc2ee",
+    "size": 838205440,
     "title": "Virtual machine disk",
-    "url": "https://github.com/boundgate/core/releases/download/v2026.12.060040/Boundgate-2026.12.060040-vm-amd64.qcow2",
+    "url": "https://github.com/boundgate/core/releases/download/v2026.12.100502/Boundgate-2026.12.100502-vm-amd64.qcow2",
     "use": "Preinstalled qcow2 disk (20 GB, UEFI and BIOS) for KVM-based and other hypervisors."
    },
    {
     "kind": "packages",
-    "name": "Boundgate-2026.12.060040-packages-amd64.tar",
-    "sha256": "b00ca45c126d2815930fb8efb5dfb9aa0fc620db7007ff0c03de08ec7925a3da",
-    "size": 20961280,
+    "name": "Boundgate-2026.12.100502-packages-amd64.tar",
+    "sha256": "35216f68b9cfdc3a679c9f9cecc5831a23744d997bccb3ae04fdde3ee3b4273b",
+    "size": 21094400,
     "title": "Packages archive",
-    "url": "https://github.com/boundgate/core/releases/download/v2026.12.060040/Boundgate-2026.12.060040-packages-amd64.tar",
+    "url": "https://github.com/boundgate/core/releases/download/v2026.12.100502/Boundgate-2026.12.100502-packages-amd64.tar",
     "use": "The packages of this release. Firewalls install them from the signed package repository; the archive is for offline use and reference."
    }
   ],
-  "notes": "https://github.com/boundgate/core/releases/tag/v2026.12.060040",
-  "packages": "https://github.com/boundgate/core/releases/download/v2026.12.060040/Boundgate-2026.12.060040-packages-amd64.tar",
-  "signature": "https://github.com/boundgate/core/releases/download/v2026.12.060040/SHA256SUMS.sig",
-  "sums": "https://github.com/boundgate/core/releases/download/v2026.12.060040/SHA256SUMS",
-  "tag": "v2026.12.060040",
-  "version": "2026.12.060040"
+  "notes": "https://github.com/boundgate/core/releases/tag/v2026.12.100502",
+  "packages": "https://github.com/boundgate/core/releases/download/v2026.12.100502/Boundgate-2026.12.100502-packages-amd64.tar",
+  "signature": "https://github.com/boundgate/core/releases/download/v2026.12.100502/SHA256SUMS.sig",
+  "sums": "https://github.com/boundgate/core/releases/download/v2026.12.100502/SHA256SUMS",
+  "tag": "v2026.12.100502",
+  "version": "2026.12.100502"
  }
 }
